@@ -1,0 +1,93 @@
+/* ==========================================================================
+   06 · Chamada final + rodapé
+   ========================================================================== */
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(120px, 18vh, 200px) 0;
+  border-top: 1px solid var(--line);
+}
+.cta__glow {
+  position: absolute;
+  left: 50%;
+  bottom: -40%;
+  width: 110vw;
+  height: 80vw;
+  max-width: 1400px;
+  max-height: 900px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(29, 99, 238, 0.28), transparent);
+  pointer-events: none;
+}
+.cta__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.cta__title {
+  margin-top: 24px;
+  max-width: 18ch;
+  font-size: clamp(36px, 5.6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.cta__lead {
+  margin-top: 28px;
+  max-width: 34em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.6;
+  color: var(--text-lead);
+  text-wrap: pretty;
+}
+.cta .btn {
+  margin-top: 44px;
+}
+
+/* ---- Rodapé ---- */
+.site-footer {
+  padding: 48px 0 40px;
+  border-top: 1px solid var(--line);
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.site-footer__brand img {
+  height: 22px;
+  width: auto;
+  align-self: flex-start;
+}
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.site-footer__links a {
+  color: var(--text-soft);
+}
+.site-footer__links a:hover {
+  color: #fff;
+}
+.site-footer__copy {
+  margin-top: 32px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6b7180;
+}

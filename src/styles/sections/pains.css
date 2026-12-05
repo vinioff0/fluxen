@@ -1,0 +1,284 @@
+/* ==========================================================================
+   01 · Dores do dia a dia — cartões com micro-ilustrações animadas
+   ========================================================================== */
+.pain-grid {
+  margin-top: clamp(48px, 7vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    transform 0.4s var(--ease-out);
+}
+.card:hover {
+  border-color: var(--line-3);
+  transform: translateY(-3px);
+}
+
+.card__visual {
+  position: relative;
+  height: 200px;
+}
+.card__body {
+  padding: 22px 24px 26px;
+  border-top: 1px solid var(--line);
+}
+.card__body h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.card__body p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Conversa por mensagem */
+.card__visual--chat {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  background: radial-gradient(120% 90% at 50% 100%, rgba(255, 255, 255, 0.03), transparent);
+}
+.bubble {
+  max-width: 78%;
+  padding: 9px 13px;
+  font-size: 13px;
+  color: #dadde3;
+  animation: fxMsg 6s ease var(--d, 0s) infinite both;
+}
+.bubble--in {
+  align-self: flex-start;
+  background: var(--surface-5);
+  border-radius: 14px 14px 14px 4px;
+}
+.bubble--out {
+  align-self: flex-end;
+  background: #1d2a44;
+  border-radius: 14px 14px 4px 14px;
+}
+
+/* Canais de pedido */
+.card__visual--channels {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.ping {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--link);
+}
+.ping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--link);
+  animation: fxPing 2.4s ease-out var(--d, 0s) infinite;
+}
+.channel__name {
+  width: 84px;
+}
+.channel__msg {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface-5);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #dadde3;
+  animation: fxArrive 4.8s ease var(--a, 0s) infinite both;
+}
+
+/* Arquivos espalhados */
+.file-chip,
+.sticky-chip {
+  position: absolute;
+  padding: 8px 12px;
+  animation-duration: var(--dur, 7s);
+  animation-delay: var(--d, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.file-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-soft);
+  background: #161920;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+}
+.sticky-chip {
+  font-size: 12.5px;
+  color: #2a2518;
+  background: #e9dfc4;
+  border-radius: 3px;
+}
+.float-a {
+  animation-name: fxFloatA;
+}
+.float-b {
+  animation-name: fxFloatB;
+}
+
+/* Site desatualizado */
+.card__visual--browser {
+  padding: 26px 28px 0;
+}
+.mini-browser {
+  height: 100%;
+  overflow: hidden;
+  background: #12141a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+.mini-browser__bar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.mini-browser__bar span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+.mini-browser__bar .mini-browser__url {
+  margin-left: 8px;
+  flex: 1;
+  max-width: 120px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.mini-browser__body {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+}
+.mini-browser__text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.mini-browser__text span {
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.mini-browser__text em {
+  margin-top: 6px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.mini-browser__img {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  animation: fxBlink 2.6s ease-in-out infinite;
+}
+
+/* Tarefas repetitivas */
+.card__visual--tasks {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #14171d;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.check-row__box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+}
+.check-row__box span {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--link);
+  animation: fxCheck 3s ease var(--d, 0s) infinite;
+}
+.check-row__text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.check-row__meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+/* Cartão de impacto */
+.card--impact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 30px 28px;
+  background: linear-gradient(160deg, #0f1b33, #0b0f18 70%);
+  border-color: rgba(47, 123, 255, 0.28);
+}
+.card--impact:hover {
+  border-color: rgba(47, 123, 255, 0.28);
+  transform: none;
+}
+.card--impact h3 {
+  margin-top: 14px;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

@@ -1,0 +1,296 @@
+/* ==========================================================================
+   03 · Soluções
+   ========================================================================== */
+.solution-grid {
+  margin-top: clamp(48px, 7vw, 80px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 16px;
+}
+
+.solution {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.3s,
+    transform 0.4s var(--ease-out);
+}
+.solution:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-4px);
+}
+
+.solution__visual {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: radial-gradient(80% 100% at 50% 100%, rgba(29, 99, 238, 0.16), transparent 70%);
+}
+.solution__visual--site {
+  display: block;
+  padding: 32px 40px 0;
+}
+.solution__visual--menu {
+  gap: 14px;
+}
+
+.solution__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 32px 32px;
+}
+.solution__body h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.solution__body p {
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.solution__body .link-arrow {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Mock: site */
+.site-mock {
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+.site-mock__bar {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.site-mock__bar span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+.site-mock__bar .site-mock__url {
+  width: 40%;
+  height: 12px;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: var(--line);
+}
+.site-mock__body {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  padding: 20px 22px;
+}
+.site-mock__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.site-mock__h {
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.75);
+  transform-origin: left;
+  animation: fxBar 4s var(--ease-out) var(--d, 0s) infinite alternate;
+}
+.site-mock__p {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.site-mock__cta {
+  margin-top: 8px;
+  width: 92px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+.site-mock__img {
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 6px, transparent 6px 12px);
+  animation: fxDrift 5s ease-in-out infinite;
+}
+
+/* Mock: horários */
+.slots-mock {
+  width: 100%;
+  max-width: 340px;
+  padding: 16px;
+  background: var(--surface-3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+.slots-mock__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+}
+.slots-mock__head em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.slots-mock__grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.slots-mock__grid span {
+  padding: 8px 0;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+}
+.slots-mock__grid .is-busy {
+  background: none;
+  border-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+.slots-mock__grid .is-pulse {
+  color: #fff;
+  animation: fxSlot 4.5s ease infinite;
+}
+
+/* Mock: cardápio + pedido */
+.menu-mock {
+  flex: 1;
+  max-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface-3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+.menu-mock__title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+.menu-mock div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.menu-mock div span {
+  flex: 1;
+}
+.menu-mock b {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--line-2);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+.menu-mock b.is-on {
+  background: var(--accent);
+  color: #fff;
+}
+.order-mock {
+  width: 140px;
+  padding: 14px;
+  background: var(--surface-3);
+  border: 1px solid rgba(47, 123, 255, 0.35);
+  border-radius: 14px;
+}
+.order-mock__id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--link);
+}
+.order-mock__status {
+  margin-top: 10px;
+  height: 24px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+}
+.order-mock__reel {
+  animation: fxStatus 6s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.order-mock__reel div {
+  height: 24px;
+  line-height: 24px;
+}
+.order-mock__reel .is-amber {
+  color: var(--amber-text);
+}
+.order-mock__reel .is-blue {
+  color: #9fd0ff;
+}
+
+/* Mock: blocos de sistema */
+.bento-mock {
+  display: grid;
+  grid-template-columns: repeat(4, 52px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 8px;
+}
+.bento-mock span {
+  border-radius: 12px;
+  background: var(--surface-3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.bento-mock .span-2 {
+  grid-column: span 2;
+}
+.bento-mock .row-2 {
+  grid-row: span 2;
+}
+.bento-mock .has-label,
+.bento-mock .is-accent {
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.bento-mock .is-glow {
+  background: var(--accent);
+  border: 0;
+  animation: fxGlow 3s ease-in-out infinite;
+}
+.bento-mock .is-accent {
+  border-color: rgba(47, 123, 255, 0.35);
+  color: var(--link);
+  animation: fxDrift 5s ease-in-out infinite;
+}
+.bento-mock .is-dashed {
+  background: none;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}

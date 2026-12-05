@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Ponto de entrada dos estilos — a ordem importa (tokens → base → seções)
+   ========================================================================== */
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './animations.css';
+
+@import './sections/header.css';
+@import './sections/hero.css';
+@import './sections/pains.css';
+@import './sections/transformation.css';
+@import './sections/solutions.css';
+@import './sections/portfolio.css';
+@import './sections/process.css';
+@import './sections/demos.css';
+@import './sections/cta-footer.css';
+@import './pages/not-found.css';

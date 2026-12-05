@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fluxen — Tecnologia que movimenta negócios</title>
+    <meta
+      name="description"
+      content="A Fluxen cria sites e sistemas personalizados que simplificam a rotina e organizam processos de pequenos e médios negócios."
+    />
+    <meta name="theme-color" content="#08090C" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Ícones -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Compartilhamento (Open Graph / redes sociais) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Fluxen" />
+    <meta property="og:title" content="Fluxen — Tecnologia que movimenta negócios" />
+    <meta
+      property="og:description"
+      content="Sites e sistemas que simplificam a rotina, organizam processos e melhoram a experiência dos seus clientes."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo da Fluxen sobre fundo escuro com brilho azul" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Dados estruturados para buscadores -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Fluxen",
+        "slogan": "Tecnologia que movimenta negócios",
+        "description": "Sites e sistemas personalizados para pequenos e médios negócios: sites profissionais, agendamentos online, cardápios digitais, sistemas de pedidos e sistemas sob medida.",
+        "url": "%VITE_SITE_URL%/",
+        "logo": "%VITE_SITE_URL%/icons/icon-512.png",
+        "image": "%VITE_SITE_URL%/images/og-image.png",
+        "telephone": "+%VITE_WHATSAPP_NUMBER%",
+        "areaServed": "BR",
+        "knowsLanguage": "pt-BR"
+      }
+    </script>
+
+    <!-- Marca o documento como "JS ativo" antes da pintura, evitando piscar nas animações de entrada -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ============ CABEÇALHO ============ -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#topo" aria-label="Fluxen — início">
+          <img class="brand__logo" src="/images/fluxen-logo.png" alt="Fluxen" width="400" height="96" />
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+          <a href="#dores">Rotina</a>
+          <a href="#solucoes">Soluções</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#processo">Como funciona</a>
+          <a href="#demos">Demonstrações</a>
+        </nav>
+        <a
+          class="btn btn--primary btn--sm"
+          href="https://wa.me/%VITE_WHATSAPP_NUMBER%"
+          data-wa="geral"
+          target="_blank"
+          rel="noopener"
+        >
+          Converse com a Fluxen
+        </a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ============ 00 · HERO ============ -->
+      <section id="topo" class="hero" aria-label="Apresentação">
+        <!-- Vídeo de fundo: o arquivo só é carregado via JS (ver hero.js); sem JS, com movimento
+             reduzido ou economia de dados, fica a imagem estática (poster) -->
+        <div class="hero__media" aria-hidden="true">
+          <video
+            class="hero__video"
+            data-hero-video
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="/videos/fluxen-hero-poster.jpg"
+            width="1280"
+            height="720"
+          ></video>
+          <div class="hero__scrim"></div>
+        </div>
+
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <div class="badge" data-reveal>
+              <span class="badge__dot"></span>
+              Tecnologia que movimenta negócios
+            </div>
+            <h1 class="hero__title" data-reveal data-delay="80">
+              Sua empresa não precisa funcionar no
+              <span class="strike">improviso<span class="strike__line" aria-hidden="true"></span></span>.
+            </h1>
+            <p class="hero__lead" data-reveal data-delay="160">
+              Criamos sites e sistemas que simplificam a rotina, organizam processos e ajudam empresas a
+              oferecer uma experiência melhor aos seus clientes.
+            </p>
+            <div class="hero__actions" data-reveal data-delay="240">
+              <a class="btn btn--primary btn--lg btn--glow" href="#solucoes">
+                Conheça nossas soluções <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                class="btn btn--ghost btn--lg"
+                href="https://wa.me/%VITE_WHATSAPP_NUMBER%"
+                data-wa="geral"
+                target="_blank"
+                rel="noopener"
+              >
+                Converse com a Fluxen <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Animação: fragmentos soltos (improviso) → conexão → painel organizado (processo) -->
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__tilt" data-hero-tilt>
+              <div class="hero__stage-outer" data-hero-stage-outer>
+                <div class="hero__stage" data-hero-stage>
+                  <div class="hero-panel" data-panel>
+                    <div class="hero-panel__bar">
+                      <div class="dots"><span></span><span></span><span></span></div>
+                      <span class="hero-panel__title">OPERAÇÃO · HOJE</span>
+                      <span class="live-dot"></span>
+                    </div>
+                    <div class="hero-panel__label" style="top: 62px">AGENDA</div>
+                    <div class="hero-panel__label" style="top: 204px">PEDIDOS</div>
+                    <div class="hero-panel__label" style="top: 346px">TAREFAS</div>
+                  </div>
+
+                  <svg class="hero-lines" data-lines viewBox="0 0 560 600" width="560" height="600">
+                    <path d="M138 78 Q209 78 280 290" pathLength="1" style="--i: 0" />
+                    <path d="M420 46 Q350 46 280 290" pathLength="1" style="--i: 1" />
+                    <path d="M415 232 Q347 232 280 290" pathLength="1" style="--i: 2" />
+                    <path d="M135 298 Q207 298 280 290" pathLength="1" style="--i: 3" />
+                    <path d="M375 440 Q327 440 280 290" pathLength="1" style="--i: 4" />
+                    <path d="M130 478 Q205 478 280 290" pathLength="1" style="--i: 5" />
+                    <circle cx="280" cy="290" r="18" class="hero-lines__ring" />
+                    <circle cx="280" cy="290" r="5" class="hero-lines__core" />
+                  </svg>
+
+                  <div
+                    class="frag"
+                    data-frag="0"
+                    style="width: 236px; height: 76px; transform: translate(20px, 40px) rotate(-6deg)"
+                  >
+                    <div class="frag__raw raw-msg raw-msg--in">
+                      <div class="raw-msg__text">Oi! Ainda tem horário amanhã à tarde?</div>
+                      <div class="raw-msg__meta">mensagem · 14:02</div>
+                    </div>
+                    <div class="frag__clean row-item">
+                      <span class="row-item__key">15:00</span>
+                      <span class="row-item__label">Corte e barba · Rafael</span>
+                      <span class="pill pill--blue">Confirmado</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="frag"
+                    data-frag="1"
+                    style="width: 240px; height: 76px; transform: translate(300px, 10px) rotate(5deg)"
+                  >
+                    <div class="frag__raw raw-msg raw-msg--out">
+                      <div class="raw-msg__text">Quero 2 X-burguer e uma batata. É pra entrega!</div>
+                      <div class="raw-msg__meta">mensagem · 19:41</div>
+                    </div>
+                    <div class="frag__clean row-item">
+                      <span class="row-item__key">#0142</span>
+                      <span class="row-item__label">2 X-burguer, batata · entrega</span>
+                      <span class="pill pill--amber">Em preparo</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="frag"
+                    data-frag="2"
+                    style="width: 170px; height: 64px; transform: translate(330px, 200px) rotate(-4deg)"
+                  >
+                    <div class="frag__raw raw-time">
+                      <div class="raw-time__value"><s>14h</s> 15h? <span>→</span> 16h30</div>
+                      <div class="raw-time__meta">horário remarcado</div>
+                    </div>
+                    <div class="frag__clean row-item">
+                      <span class="row-item__key">16:30</span>
+                      <span class="row-item__label">Avaliação · Marina</span>
+                      <span class="pill pill--blue">Agendado</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="frag"
+                    data-frag="3"
+                    style="width: 190px; height: 96px; transform: translate(40px, 250px) rotate(7deg)"
+                  >
+                    <div class="frag__raw raw-note">
+                      <div class="raw-note__title">Ligar p/ fornecedor!!</div>
+                      <div class="raw-note__sub">(não esquecer de novo)</div>
+                    </div>
+                    <div class="frag__clean row-item">
+                      <span class="row-item__check"></span>
+                      <span class="row-item__label">Ligar para fornecedor</span>
+                      <span class="pill pill--neutral">Hoje</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="frag"
+                    data-frag="4"
+                    style="width: 250px; height: 80px; transform: translate(250px, 400px) rotate(-3deg)"
+                  >
+                    <div class="frag__raw raw-sheet">
+                      <div class="raw-sheet__name">estoque_FINAL_v3 (1).xlsx</div>
+                      <div class="raw-sheet__grid">
+                        <span>pão</span><span>??</span><span>ver</span><span>#REF!</span>
+                        <span>queijo</span><span>12</span><span>ok?</span><span></span>
+                      </div>
+                    </div>
+                    <div class="frag__clean row-item">
+                      <span class="row-item__check row-item__check--done">✓</span>
+                      <span class="row-item__label row-item__label--done">Atualizar estoque</span>
+                      <span class="pill pill--neutral">Feito</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="frag"
+                    data-frag="5"
+                    style="width: 200px; height: 96px; transform: translate(30px, 430px) rotate(4deg)"
+                  >
+                    <div class="frag__raw raw-ticket">
+                      <div class="raw-ticket__head">BALCÃO — ANOTADO</div>
+                      <div class="raw-ticket__line">1 combo + refri</div>
+                      <div class="raw-ticket__line raw-ticket__line--muted">cliente volta 20h?</div>
+                    </div>
+                    <div class="frag__clean row-item">
+                      <span class="row-item__key">#0143</span>
+                      <span class="row-item__label">Combo + refrigerante · retirada</span>
+                      <span class="pill pill--neutral">Novo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero__phases">
+              <span data-ph="chaos" class="is-active">Improviso</span>
+              <span class="hero__phases-sep">—</span>
+              <span data-ph="connect">Conexão</span>
+              <span class="hero__phases-sep">—</span>
+              <span data-ph="order">Processo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 · DORES ============ -->
+      <section id="dores" class="section" aria-labelledby="dores-t">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow" data-reveal>01 — O dia a dia</div>
+              <h2 id="dores-t" class="h2" data-reveal data-delay="80" style="max-width: 15ch">
+                O trabalho já é complexo. Seus processos não precisam ser.
+              </h2>
+            </div>
+            <p class="lead" data-reveal data-delay="160">
+              Muitas empresas crescem apoiadas em conversas, anotações e planilhas. Funciona — até o dia em
+              que a rotina começa a depender da memória de alguém.
+            </p>
+          </div>
+
+          <div class="pain-grid">
+            <article class="card" data-reveal>
+              <div class="card__visual card__visual--chat" aria-hidden="true">
+                <div class="bubble bubble--in" style="--d: 0s">Tem horário sexta de manhã?</div>
+                <div class="bubble bubble--out" style="--d: 0.9s">Sexta às 10h, pode ser?</div>
+                <div class="bubble bubble--in" style="--d: 1.8s">10h não dá… e 11h?</div>
+              </div>
+              <div class="card__body">
+                <h3>Agendamentos por mensagem</h3>
+                <p>
+                  Cada horário vira uma conversa de idas e vindas — e a agenda real fica na cabeça de quem
+                  responde.
+                </p>
+              </div>
+            </article>
+
+            <article class="card" data-reveal data-delay="80">
+              <div class="card__visual card__visual--channels" aria-hidden="true">
+                <div class="channel" style="--d: 0s; --a: 0s">
+                  <span class="ping"></span><span class="channel__name">WhatsApp</span>
+                  <span class="channel__msg">pedido novo</span>
+                </div>
+                <div class="channel" style="--d: 0.7s; --a: 1.1s">
+                  <span class="ping"></span><span class="channel__name">Telefone</span>
+                  <span class="channel__msg">anotado no papel</span>
+                </div>
+                <div class="channel" style="--d: 1.4s; --a: 2.2s">
+                  <span class="ping"></span><span class="channel__name">Instagram</span>
+                  <span class="channel__msg">“ainda tem?”</span>
+                </div>
+                <div class="channel" style="--d: 2.1s; --a: 3.3s">
+                  <span class="ping"></span><span class="channel__name">Balcão</span>
+                  <span class="channel__msg">de quem é esse?</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h3>Pedidos em vários canais</h3>
+                <p>
+                  Pedidos chegam por todos os lados e cada um segue um caminho diferente até a cozinha ou o
+                  estoque.
+                </p>
+              </div>
+            </article>
+
+            <article class="card" data-reveal data-delay="160">
+              <div class="card__visual card__visual--files" aria-hidden="true">
+                <div class="file-chip float-a" style="left: 10%; top: 18%; --dur: 7s">clientes_novo.xlsx</div>
+                <div class="file-chip float-b" style="right: 8%; top: 30%; --dur: 8s">clientes_FINAL.xlsx</div>
+                <div class="file-chip float-b" style="left: 18%; bottom: 16%; --dur: 9s; --d: 1s">
+                  print_conversa.jpg
+                </div>
+                <div class="sticky-chip float-a" style="right: 14%; bottom: 12%; --dur: 6.5s; --d: 0.5s">
+                  senha do sistema?
+                </div>
+              </div>
+              <div class="card__body">
+                <h3>Informações espalhadas</h3>
+                <p>
+                  Dados importantes ficam divididos entre conversas, cadernos e várias versões da mesma
+                  planilha.
+                </p>
+              </div>
+            </article>
+
+            <article class="card" data-reveal>
+              <div class="card__visual card__visual--browser" aria-hidden="true">
+                <div class="mini-browser">
+                  <div class="mini-browser__bar">
+                    <span></span><span></span><span class="mini-browser__url"></span>
+                  </div>
+                  <div class="mini-browser__body">
+                    <div class="mini-browser__text">
+                      <span style="width: 80%"></span><span style="width: 55%"></span>
+                      <em>© 2017 · página em construção</em>
+                    </div>
+                    <div class="mini-browser__img">imagem.jpg ✕</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card__body">
+                <h3>Presença digital que não representa</h3>
+                <p>
+                  O atendimento é ótimo pessoalmente, mas quem procura a empresa on-line encontra pouco — ou
+                  nada.
+                </p>
+              </div>
+            </article>
+
+            <article class="card" data-reveal data-delay="80">
+              <div class="card__visual card__visual--tasks" aria-hidden="true">
+                <div class="check-row" style="--d: 0s">
+                  <span class="check-row__box"><span></span></span>
+                  <span class="check-row__text">Confirmar horário com cliente</span>
+                  <span class="check-row__meta">de novo</span>
+                </div>
+                <div class="check-row" style="--d: 1s">
+                  <span class="check-row__box"><span></span></span>
+                  <span class="check-row__text">Confirmar horário com cliente</span>
+                  <span class="check-row__meta">de novo</span>
+                </div>
+                <div class="check-row" style="--d: 2s">
+                  <span class="check-row__box"><span></span></span>
+                  <span class="check-row__text">Confirmar horário com cliente</span>
+                  <span class="check-row__meta">de novo</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <h3>Tarefas repetitivas</h3>
+                <p>
+                  Confirmações, cópias e conferências manuais ocupam o tempo que a equipe poderia dedicar ao
+                  cliente.
+                </p>
+              </div>
+            </article>
+
+            <article class="card card--impact" data-reveal data-delay="160">
+              <div>
+                <div class="eyebrow">O impacto</div>
+                <h3>O improviso cobra seu preço em silêncio.</h3>
+              </div>
+              <ul class="dot-list">
+                <li>Clientes esperam por respostas que poderiam ser imediatas.</li>
+                <li>Erros de anotação viram retrabalho e desgaste.</li>
+                <li>Decisões são tomadas sem uma visão clara da operação.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · TRANSFORMAÇÃO (antes/depois guiado pelo scroll) ============ -->
+      <section id="transformacao" class="transform" aria-labelledby="tr-t" data-transform>
+        <div class="transform__sticky">
+          <div class="container transform__grid">
+            <div>
+              <div class="eyebrow">02 — A transformação</div>
+              <h2 id="tr-t" class="h2 h2--sm" style="max-width: 14ch">
+                Menos improviso. Mais clareza para trabalhar.
+              </h2>
+              <ol class="transform__steps">
+                <li data-step="0">
+                  <span class="transform__step-key">A</span>
+                  <div>
+                    <div class="transform__step-title">Os canais se encontram</div>
+                    <div class="transform__step-text">
+                      Mensagens, pedidos e solicitações chegam a um só lugar.
+                    </div>
+                  </div>
+                </li>
+                <li data-step="1">
+                  <span class="transform__step-key">B</span>
+                  <div>
+                    <div class="transform__step-title">A informação ganha forma</div>
+                    <div class="transform__step-text">
+                      Horários, pedidos e clientes organizados de um jeito que todos entendem.
+                    </div>
+                  </div>
+                </li>
+                <li data-step="2">
+                  <span class="transform__step-key">C</span>
+                  <div>
+                    <div class="transform__step-title">A rotina fica leve</div>
+                    <div class="transform__step-text">
+                      O que é repetitivo pode ser simplificado, e a equipe foca no que importa.
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="compare" aria-hidden="true">
+              <!-- Depois -->
+              <div class="compare__after">
+                <div class="dash-side">
+                  <span class="dash-side__title">PAINEL</span>
+                  <span>Início</span>
+                  <span class="is-active">Agenda</span>
+                  <span>Pedidos</span>
+                  <span>Clientes</span>
+                </div>
+                <div class="dash-main">
+                  <div class="dash-main__head">
+                    <span>Hoje</span><em>tudo em um só lugar</em>
+                  </div>
+                  <div class="dash-kpis">
+                    <div><small>Próximo horário</small><strong>10:30</strong></div>
+                    <div><small>Pedidos abertos</small><strong>3</strong></div>
+                    <div><small>Tarefas</small><strong>2 pendentes</strong></div>
+                  </div>
+                  <div class="dash-list">
+                    <div class="row-item row-item--sm">
+                      <span class="row-item__key">10:30</span><span class="row-item__label">Consulta · Ana</span
+                      ><span class="pill pill--blue">Confirmado</span>
+                    </div>
+                    <div class="row-item row-item--sm">
+                      <span class="row-item__key">#0418</span
+                      ><span class="row-item__label">Entrega · Centro</span
+                      ><span class="pill pill--amber">Em preparo</span>
+                    </div>
+                    <div class="row-item row-item--sm">
+                      <span class="row-item__key">14:00</span
+                      ><span class="row-item__label">Orçamento · enviar</span
+                      ><span class="pill pill--neutral">Hoje</span>
+                    </div>
+                    <div class="row-item row-item--sm">
+                      <span class="row-item__key">16:15</span
+                      ><span class="row-item__label">Retorno · fornecedor</span
+                      ><span class="pill pill--neutral">Agendado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Antes -->
+              <div class="compare__before" data-before>
+                <div class="compare__dots"></div>
+                <div class="chaos chaos--bubble-in" style="left: 5%; top: 8%; max-width: 44%">
+                  Confirma meu horário de amanhã?
+                </div>
+                <div class="chaos chaos--bubble-out" style="right: 6%; top: 6%; max-width: 40%">
+                  Vocês entregam no centro?
+                </div>
+                <div class="chaos chaos--note" style="left: 9%; top: 40%; width: 30%">
+                  Pedido da Ana → ver com a cozinha
+                </div>
+                <div class="chaos chaos--sheet" style="left: 46%; top: 36%; width: 42%">
+                  <div class="chaos__sheet-name">agenda_semana(2).xlsx</div>
+                  <div class="chaos__sheet-grid"><span>seg</span><span>10h ana?</span><span>#N/D</span></div>
+                </div>
+                <div class="chaos chaos--ticket" style="left: 7%; bottom: 9%; width: 32%">
+                  Orçamento — mandar até sexta??
+                </div>
+                <div class="chaos chaos--missed" style="right: 8%; bottom: 12%">
+                  <span></span>Chamada perdida · 11:42
+                </div>
+              </div>
+
+              <div class="compare__divider" data-divider><span>↔</span></div>
+              <span class="compare__label">ANTES / DEPOIS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · SOLUÇÕES ============ -->
+      <section id="solucoes" class="section" aria-labelledby="sol-t">
+        <div class="container">
+          <div class="eyebrow" data-reveal>03 — Soluções</div>
+          <div class="section-head section-head--tight">
+            <h2 id="sol-t" class="h2" data-reveal data-delay="80" style="max-width: 14ch">
+              Soluções feitas para a sua operação.
+            </h2>
+            <p class="lead" data-reveal data-delay="160">
+              Cada projeto parte de como a sua empresa realmente trabalha — não de um modelo pronto.
+            </p>
+          </div>
+
+          <div class="solution-grid">
+            <article class="solution" data-reveal>
+              <div class="solution__visual solution__visual--site" aria-hidden="true">
+                <div class="site-mock">
+                  <div class="site-mock__bar"><span></span><span></span><span class="site-mock__url"></span></div>
+                  <div class="site-mock__body">
+                    <div class="site-mock__text">
+                      <span class="site-mock__h" style="width: 90%"></span>
+                      <span class="site-mock__h" style="width: 65%; --d: 0.2s"></span>
+                      <span class="site-mock__p" style="width: 80%; margin-top: 6px"></span>
+                      <span class="site-mock__p" style="width: 60%"></span>
+                      <span class="site-mock__cta"></span>
+                    </div>
+                    <div class="site-mock__img"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="solution__body">
+                <h3>Sites profissionais</h3>
+                <p>
+                  Sites que apresentam a empresa com clareza e ajudam clientes a encontrar informações e entrar
+                  em contato.
+                </p>
+                <a class="link-arrow" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="sites" target="_blank" rel="noopener">
+                  Conversar sobre sites <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="solution" data-reveal data-delay="80">
+              <div class="solution__visual" aria-hidden="true">
+                <div class="slots-mock">
+                  <div class="slots-mock__head"><span>Quinta-feira</span><em>horários livres</em></div>
+                  <div class="slots-mock__grid">
+                    <span>09:00</span><span class="is-busy">09:45</span><span class="is-pulse">10:30</span
+                    ><span>11:15</span><span class="is-busy">14:00</span><span>14:45</span><span>15:30</span
+                    ><span>16:15</span>
+                  </div>
+                </div>
+              </div>
+              <div class="solution__body">
+                <h3>Agendamentos online</h3>
+                <p>Soluções para organizar horários, disponibilidade e solicitações de agendamento.</p>
+                <a class="link-arrow" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="agenda" target="_blank" rel="noopener">
+                  Conversar sobre agendamentos <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="solution" data-reveal>
+              <div class="solution__visual solution__visual--menu" aria-hidden="true">
+                <div class="menu-mock">
+                  <span class="menu-mock__title">CARDÁPIO</span>
+                  <div><span>Smash duplo</span><b class="is-on">+</b></div>
+                  <div><span>Batata rústica</span><b>+</b></div>
+                  <div><span>Limonada</span><b>+</b></div>
+                </div>
+                <div class="order-mock">
+                  <div class="order-mock__id">PEDIDO #0142</div>
+                  <div class="order-mock__status">
+                    <div class="order-mock__reel">
+                      <div>Recebido</div>
+                      <div class="is-amber">Em preparo</div>
+                      <div class="is-blue">Pronto ✓</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="solution__body">
+                <h3>Cardápios digitais e sistemas de pedidos</h3>
+                <p>
+                  Experiências para restaurantes, hamburguerias e outros negócios de alimentação receberem e
+                  organizarem pedidos.
+                </p>
+                <a class="link-arrow" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="pedidos" target="_blank" rel="noopener">
+                  Conversar sobre pedidos <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="solution" data-reveal data-delay="80">
+              <div class="solution__visual" aria-hidden="true">
+                <div class="bento-mock">
+                  <span class="span-2 has-label">clientes</span>
+                  <span class="is-glow"></span>
+                  <span></span>
+                  <span></span>
+                  <span class="span-2 row-2 is-accent">seu processo</span>
+                  <span></span>
+                  <span class="is-dashed"></span>
+                  <span class="span-2 has-label">relatórios</span>
+                </div>
+              </div>
+              <div class="solution__body">
+                <h3>Sistemas personalizados</h3>
+                <p>Ferramentas desenvolvidas para necessidades específicas de cada negócio.</p>
+                <a class="link-arrow" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="sistemas" target="_blank" rel="noopener">
+                  Conversar sobre um sistema <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJETOS EM DESTAQUE (portfólio real) ============
+           Prévia ao vivo de cada site via iframe isolado (sandbox, sem interação), renderizado
+           a 1440×900 e reduzido para caber no card (ver src/js/portfolio.js). Os quatro sites
+           permitem incorporação (sem X-Frame-Options/CSP frame-ancestors). -->
+      <section id="projetos" class="section" aria-labelledby="proj-t">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="proj-t" class="h2 section-head__title" data-reveal style="max-width: 14ch">
+              Projetos em destaque
+            </h2>
+            <p class="lead" data-reveal data-delay="80">
+              Sites que a Fluxen já desenvolveu para empresas reais. Abra cada um para conhecer o resultado
+              completo.
+            </p>
+          </div>
+
+          <ul class="project-grid">
+            <li class="project" data-reveal>
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>autocenterpalhoca.vercel.app</em></span>
+                <span class="project__shot">
+                  <iframe
+                    class="project__frame"
+                    src="https://autocenterpalhoca.vercel.app/"
+                    title="Prévia do site AutoCenter Palhoça"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin"
+                    allow=""
+                    referrerpolicy="no-referrer"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-project-frame
+                  ></iframe>
+                  <span class="project__pending">Carregando prévia…</span>
+                </span>
+                <a class="project__cover" href="https://autocenterpalhoca.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">AutoCenter Palhoça</h3>
+                  <p class="project__segment">Centro automotivo</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://autocenterpalhoca.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver projeto AutoCenter Palhoça (abre em nova guia)"
+                >
+                  Ver projeto
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="project" data-reveal data-delay="80">
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>geraautopecas.vercel.app</em></span>
+                <span class="project__shot">
+                  <iframe
+                    class="project__frame"
+                    src="https://geraautopecas.vercel.app/"
+                    title="Prévia do site Gera Auto Peças"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin"
+                    allow=""
+                    referrerpolicy="no-referrer"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-project-frame
+                  ></iframe>
+                  <span class="project__pending">Carregando prévia…</span>
+                </span>
+                <a class="project__cover" href="https://geraautopecas.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">Gera Auto Peças</h3>
+                  <p class="project__segment">Loja de autopeças</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://geraautopecas.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver projeto Gera Auto Peças (abre em nova guia)"
+                >
+                  Ver projeto
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="project" data-reveal>
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>odontologiaafetiva.vercel.app</em></span>
+                <span class="project__shot">
+                  <iframe
+                    class="project__frame"
+                    src="https://odontologiaafetiva.vercel.app/"
+                    title="Prévia do site Odontologia Afetiva"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin"
+                    allow=""
+                    referrerpolicy="no-referrer"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-project-frame
+                  ></iframe>
+                  <span class="project__pending">Carregando prévia…</span>
+                </span>
+                <a class="project__cover" href="https://odontologiaafetiva.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">Odontologia Afetiva</h3>
+                  <p class="project__segment">Odontopediatria</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://odontologiaafetiva.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver projeto Odontologia Afetiva (abre em nova guia)"
+                >
+                  Ver projeto
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="project" data-reveal data-delay="80">
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>divinapelecombr.vercel.app</em></span>
+                <span class="project__shot">
+                  <iframe
+                    class="project__frame"
+                    src="https://divinapelecombr.vercel.app/"
+                    title="Prévia do site Divina Pele"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin"
+                    allow=""
+                    referrerpolicy="no-referrer"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    data-project-frame
+                  ></iframe>
+                  <span class="project__pending">Carregando prévia…</span>
+                </span>
+                <a class="project__cover" href="https://divinapelecombr.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">Divina Pele</h3>
+                  <p class="project__segment">Clínica de estética</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://divinapelecombr.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver projeto Divina Pele (abre em nova guia)"
+                >
+                  Ver projeto
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 04 · PROCESSO ============ -->
+      <section id="processo" class="section" aria-labelledby="proc-t" data-process>
+        <div class="container">
+          <div class="eyebrow" data-reveal>04 — Como funciona</div>
+          <h2 id="proc-t" class="h2 h2--spaced" data-reveal data-delay="80" style="max-width: 16ch">
+            Um processo simples, do problema à solução em uso.
+          </h2>
+          <div class="process">
+            <div class="process__track" aria-hidden="true"></div>
+            <div class="process__line" data-procline aria-hidden="true"></div>
+            <ol class="process__steps">
+              <li data-reveal>
+                <span class="process__dot" data-procdot="0" aria-hidden="true"></span>
+                <div class="process__num">01</div>
+                <h3>Entendemos o negócio</h3>
+                <p>Identificamos a necessidade e o processo que pode melhorar.</p>
+              </li>
+              <li data-reveal data-delay="100">
+                <span class="process__dot" data-procdot="1" aria-hidden="true"></span>
+                <div class="process__num">02</div>
+                <h3>Desenvolvemos a solução</h3>
+                <p>Criamos uma experiência adequada à operação da empresa.</p>
+              </li>
+              <li data-reveal data-delay="200">
+                <span class="process__dot" data-procdot="2" aria-hidden="true"></span>
+                <div class="process__num">03</div>
+                <h3>Implementamos e ajustamos</h3>
+                <p>Colocamos a solução em uso e refinamos conforme necessário.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 · DEMONSTRAÇÕES ============ -->
+      <section id="demos" class="section" aria-labelledby="demo-t">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow" data-reveal>05 — Projetos demonstrativos</div>
+              <h2 id="demo-t" class="h2" data-reveal data-delay="80" style="max-width: 14ch">
+                Veja como pode funcionar.
+              </h2>
+            </div>
+            <p class="lead" data-reveal data-delay="160">
+              Um site real desenvolvido pela Fluxen e exemplos interativos de agenda e pedidos. Na agenda e no
+              painel de pedidos, empresas, nomes e dados são fictícios.
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Demonstrações" data-reveal data-tabs>
+            <button class="tab" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true"
+              data-hint="Site da Gera Auto Peças, loja de autopeças em Palhoça (SC)" data-badge="real">Site profissional</button>
+            <button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false" tabindex="-1"
+              data-hint="Toque em um dia e em um horário" data-badge="ficticio">Agenda online</button>
+            <button class="tab" role="tab" id="tab-pedidos" aria-controls="panel-pedidos" aria-selected="false" tabindex="-1"
+              data-hint="Clique nos botões para mover os pedidos" data-badge="ficticio">Sistema de pedidos</button>
+          </div>
+
+          <div class="demo-frame">
+            <div class="demo-frame__top">
+              <span class="demo-badge demo-badge--real" data-demo-badge><span></span><b data-demo-badge-text>Projeto real · Fluxen</b></span>
+              <span class="demo-frame__hint" data-demo-hint aria-live="polite">
+                Site da Gera Auto Peças, loja de autopeças em Palhoça (SC)
+              </span>
+            </div>
+
+            <!-- Demo 1 · Site profissional: projeto real (Gera Auto Peças) ao vivo em iframe isolado -->
+            <div class="demo-panel" role="tabpanel" id="panel-site" aria-labelledby="tab-site" tabindex="0">
+              <div class="demo-live">
+                <div class="project__media demo-live__media">
+                  <span class="project__bar"><span></span><span></span><span></span><em>geraautopecas.vercel.app</em></span>
+                  <span class="project__shot">
+                    <iframe
+                      class="project__frame"
+                      src="https://geraautopecas.vercel.app/"
+                      title="Prévia do site Gera Auto Peças"
+                      width="1440"
+                      height="900"
+                      loading="lazy"
+                      sandbox="allow-scripts allow-same-origin"
+                      allow=""
+                      referrerpolicy="no-referrer"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      data-project-frame
+                    ></iframe>
+                    <span class="project__pending">Carregando prévia…</span>
+                  </span>
+                  <a class="project__cover" href="https://geraautopecas.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+                </div>
+                <div class="demo-live__foot">
+                  <div>
+                    <strong>Gera Auto Peças</strong>
+                    <span>Loja de autopeças · Palhoça, SC</span>
+                  </div>
+                  <a
+                    class="project__link"
+                    href="https://geraautopecas.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Ver projeto Gera Auto Peças (abre em nova guia)"
+                  >
+                    Ver projeto
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo 2 · Agenda online -->
+            <div class="demo-panel" role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0" hidden>
+              <div class="demo-booking">
+                <div class="phone">
+                  <div class="phone__screen">
+                    <div class="phone__kicker">BARBEARIA NORTE</div>
+                    <div class="phone__title">Escolha um horário</div>
+                    <div class="phone__sub">Corte e barba · 45 min</div>
+                    <div class="phone__days" data-booking-days></div>
+                    <div class="phone__slots" data-booking-slots></div>
+                    <button class="phone__confirm" type="button" data-booking-confirm aria-live="polite">
+                      Escolha um horário
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <div class="demo-booking__title">O cliente escolhe. A agenda se organiza.</div>
+                  <ul class="dot-list dot-list--lg">
+                    <li>Só aparecem os horários realmente disponíveis.</li>
+                    <li>Solicitações chegam organizadas para a equipe.</li>
+                    <li>Menos conversa de ida e volta para marcar um horário.</li>
+                  </ul>
+                  <p class="demo-booking__note">Toque em um dia e em um horário para testar.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo 3 · Painel de pedidos -->
+            <div class="demo-panel" role="tabpanel" id="panel-pedidos" aria-labelledby="tab-pedidos" tabindex="0" hidden>
+              <div class="board">
+                <div class="board__head">
+                  <div><strong>Brasa Burger</strong><em>painel de pedidos</em></div>
+                  <span class="board__live"><span></span>Recebendo pedidos</span>
+                </div>
+                <div class="board__cols" data-orders></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 · CONTATO ============ -->
+      <section id="contato" class="cta" aria-labelledby="cta-t">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <div class="container cta__inner">
+          <div class="eyebrow" data-reveal>06 — Vamos começar</div>
+          <h2 id="cta-t" class="cta__title" data-reveal data-delay="80">
+            Qual parte da rotina da sua empresa poderia ser mais simples?
+          </h2>
+          <p class="cta__lead" data-reveal data-delay="160">
+            Conte qual processo hoje toma mais tempo do que deveria. A gente conversa, entende o contexto e mostra
+            caminhos possíveis — sem compromisso.
+          </p>
+          <a
+            class="btn btn--primary btn--xl btn--glow"
+            href="https://wa.me/%VITE_WHATSAPP_NUMBER%"
+            data-wa="final"
+            target="_blank"
+            rel="noopener"
+            data-reveal
+            data-delay="240"
+          >
+            Vamos conversar <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <img src="/images/fluxen-logo.png" alt="Fluxen" width="400" height="96" loading="lazy" />
+          <span>Tecnologia que movimenta negócios.</span>
+        </div>
+        <div class="site-footer__links" data-footer-links>
+          <a href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="geral" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="container site-footer__copy">© <span data-year>2026</span> Fluxen</div>
+    </footer>
+  </body>
+</html>

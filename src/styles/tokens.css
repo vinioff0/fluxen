@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Design tokens — cores, tipografia, espaçamento e movimento da marca Fluxen.
+   Altere aqui para ajustar o site inteiro.
+   ========================================================================== */
+:root {
+  /* Superfícies */
+  --bg: #08090c;
+  --surface: #0e1015;
+  --surface-2: #0c0e13;
+  --surface-3: #11141a;
+  --surface-4: #141821;
+  --surface-5: #1a1d24;
+
+  /* Texto */
+  --text: #edeef2;
+  --text-soft: #c9cdd5;
+  --text-muted: #9ba1ae;
+  --text-lead: #a6acb8;
+  --text-dim: #7d8391;
+  --text-faint: #4a505c;
+
+  /* Marca */
+  --accent: #1d63ee;
+  --accent-hi: #2f7bff;
+  --link: #7fb0ff;
+  --link-hi: #b7d2ff;
+  --accent-soft: rgba(47, 123, 255, 0.16);
+  --accent-line: rgba(47, 123, 255, 0.45);
+  --amber-text: #ffd9a0;
+  --amber-soft: rgba(255, 170, 60, 0.14);
+
+  /* Linhas e bordas */
+  --line: rgba(255, 255, 255, 0.06);
+  --line-2: rgba(255, 255, 255, 0.08);
+  --line-3: rgba(255, 255, 255, 0.16);
+
+  /* Tipografia */
+  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 68px;
+  --section-y: clamp(96px, 14vh, 160px);
+  --radius-sm: 10px;
+  --radius: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}

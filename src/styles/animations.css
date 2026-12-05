@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Animações — keyframes compartilhados, revelação no scroll e movimento reduzido
+   ========================================================================== */
+@keyframes fxStrike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fxMsg {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  8%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes fxPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes fxArrive {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  22%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  82%,
+  100% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+@keyframes fxFloatA {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate(6px, -8px) rotate(-2deg);
+  }
+}
+@keyframes fxFloatB {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate(-8px, 6px) rotate(3deg);
+  }
+}
+@keyframes fxBlink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes fxCheck {
+  0%,
+  15% {
+    transform: scale(0);
+  }
+  25%,
+  80% {
+    transform: scale(1);
+  }
+  90%,
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes fxBar {
+  0% {
+    transform: scaleX(0);
+  }
+  60%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes fxSlot {
+  0%,
+  30% {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  40%,
+  85% {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  95%,
+  100% {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+@keyframes fxStatus {
+  0%,
+  30% {
+    transform: translateY(0);
+  }
+  36%,
+  63% {
+    transform: translateY(-24px);
+  }
+  69%,
+  100% {
+    transform: translateY(-48px);
+  }
+}
+@keyframes fxDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes fxIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fxGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---- Revelação ao rolar (ativada só com JS, ver index.html) ---- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.9s var(--ease-out) var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Movimento reduzido: respeita a preferência do sistema ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

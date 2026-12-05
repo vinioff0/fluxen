@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Componentes reutilizáveis — botões, links, selos, linhas de lista
+   ========================================================================== */
+
+/* ---- Botões ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.btn--sm {
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.btn--lg {
+  padding: 16px 24px;
+  font-size: 16px;
+}
+.btn--xl {
+  gap: 12px;
+  padding: 20px 34px;
+  font-size: 18px;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: var(--accent-hi);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn--glow {
+  box-shadow: 0 10px 40px -10px rgba(29, 99, 238, 0.8);
+}
+.btn--glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 50px -10px rgba(47, 123, 255, 0.9);
+}
+.btn--xl.btn--glow {
+  box-shadow: 0 16px 60px -12px rgba(29, 99, 238, 0.9);
+}
+.btn--xl.btn--glow:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 22px 70px -12px rgba(47, 123, 255, 1);
+}
+
+.btn--ghost {
+  color: var(--text);
+  border: 1px solid var(--line-3);
+}
+.btn--ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Link com seta ---- */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--link);
+  transition:
+    gap 0.25s,
+    color 0.25s;
+}
+.link-arrow:hover {
+  gap: 14px;
+  color: var(--link-hi);
+}
+
+/* ---- Selo do topo ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px 7px 10px;
+}
+.badge__dot,
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-hi);
+  box-shadow: 0 0 12px var(--accent-hi);
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* ---- Pílulas de status ---- */
+.pill {
+  flex: none;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+}
+.pill--blue {
+  color: #9fd0ff;
+  background: var(--accent-soft);
+}
+.pill--amber {
+  color: var(--amber-text);
+  background: var(--amber-soft);
+}
+.pill--neutral {
+  color: var(--text-soft);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ---- Linha de item organizado (agenda / pedido / tarefa) ---- */
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: var(--surface-4);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-sm);
+}
+.row-item__key {
+  flex: none;
+  width: 42px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--link);
+}
+.row-item__label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-item__label--done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.row-item__check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 13px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+.row-item__check--done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+}
+.row-item--sm {
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #12151c;
+  font-size: 12px;
+}
+.row-item--sm .row-item__key {
+  width: 38px;
+  font-size: 12px;
+}
+.row-item--sm .row-item__label {
+  font-size: 12px;
+}
+.row-item--sm .pill {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+/* ---- Lista com marcador azul ---- */
+.dot-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.dot-list li {
+  display: flex;
+  gap: 12px;
+}
+.dot-list li::before {
+  content: '';
+  flex: none;
+  margin-top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-hi);
+}
+.dot-list--lg {
+  margin-top: 24px;
+  font-size: 16px;
+  color: var(--text-lead);
+}
+.dot-list--lg li::before {
+  margin-top: 9px;
+}
+
+/* ---- Três bolinhas de janela ---- */
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
