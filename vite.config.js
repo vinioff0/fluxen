@@ -38,7 +38,7 @@ function seoFiles(siteUrl) {
 const DEFAULTS = {
   VITE_SITE_URL: 'https://fluxen.com.br',
   VITE_WHATSAPP_NUMBER: '5548991622913',
-  VITE_CONTACT_EMAIL: '',
+  VITE_CONTACT_EMAIL: 'contato.fluxenbr@gmail.com',
   VITE_INSTAGRAM: '',
   VITE_CITY: '',
 };

@@ -26,10 +26,10 @@ export function initContact() {
     el.href = whatsappUrl(msg);
   });
 
-  // Rodapé: e-mail, Instagram e cidade aparecem só se configurados no .env
+  // Rodapé: Instagram e cidade aparecem só se configurados no .env
+  // (o e-mail já vem escrito no HTML a partir de VITE_CONTACT_EMAIL)
   const footer = document.querySelector('[data-footer-links]');
   if (footer) {
-    if (site.email) footer.append(link(`mailto:${site.email}`, site.email, false));
     if (site.instagram) footer.append(link(`https://instagram.com/${site.instagram}`, `@${site.instagram}`));
     if (site.city) {
       const span = document.createElement('span');

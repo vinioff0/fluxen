@@ -43,13 +43,13 @@ Não é preciso cadastrar nenhuma variável de ambiente: os valores padrão fica
 
 Na Vercel, abra **Settings → Environment Variables**, cadastre as variáveis que quiser trocar e faça um novo deploy:
 
-| Variável               | Para que serve                                 | Padrão                  |
-| ---------------------- | ---------------------------------------------- | ----------------------- |
-| `VITE_SITE_URL`        | Domínio usado no SEO, no sitemap e no robots   | `https://fluxen.com.br` |
-| `VITE_WHATSAPP_NUMBER` | Número dos botões de WhatsApp (só dígitos)     | `5548991622913`         |
-| `VITE_CONTACT_EMAIL`   | E-mail de contato (opcional)                   | vazio                   |
-| `VITE_INSTAGRAM`       | Usuário do Instagram (opcional)                | vazio                   |
-| `VITE_CITY`            | Cidade exibida no site (opcional)              | vazio                   |
+| Variável               | Para que serve                                | Padrão                       |
+| ---------------------- | --------------------------------------------- | ---------------------------- |
+| `VITE_SITE_URL`        | Domínio usado no SEO, no sitemap e no robots  | `https://fluxen.com.br`      |
+| `VITE_WHATSAPP_NUMBER` | Número dos botões de WhatsApp (só dígitos)    | `5548991622913`              |
+| `VITE_CONTACT_EMAIL`   | E-mail da seção de contato e do rodapé        | `contato.fluxenbr@gmail.com` |
+| `VITE_INSTAGRAM`       | Usuário do Instagram (opcional)               | vazio                        |
+| `VITE_CITY`            | Cidade exibida no rodapé (opcional)           | vazio                        |
 
 Para testar localmente, copie `.env.example` para `.env.local` e edite os valores.
 Esses dados aparecem no próprio site, então **não** coloque senhas nem chaves aqui.
