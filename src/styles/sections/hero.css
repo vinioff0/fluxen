@@ -37,9 +37,9 @@
 
 @media (min-width: 1000px) {
   .hero__video {
-    /* luz centralizada atrás da animação, na coluna da direita */
-    transform: translateX(24%) scale(1.05);
-    opacity: 0.5;
+    /* o novelo de luz do vídeo já fica à direita do quadro: desloca pouco, só para ficar atrás da animação */
+    transform: translateX(8%) scale(1.05);
+    opacity: 0.6;
   }
   .hero__scrim {
     background:
@@ -75,10 +75,9 @@
 }
 
 .hero__title {
-  margin-top: 28px;
   font-size: clamp(44px, 6.6vw, 96px);
   line-height: 0.96;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   font-weight: 600;
   text-wrap: balance;
 }
@@ -355,7 +354,7 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: #666c79; /* fases inativas: apagadas, mas ainda legíveis (~3.7:1) */
 }
 .hero__phases span {
   transition: color 0.4s;

@@ -6,14 +6,14 @@ import '@fontsource/geist-mono/500.css';
 import './styles/main.css';
 
 import { initContact } from './js/contact.js';
+import { initNav } from './js/nav.js';
 import { initReveal } from './js/reveal.js';
 import { initHero } from './js/hero.js';
 import { initScrollEffects } from './js/scroll-effects.js';
 import { initDemos } from './js/demos.js';
-import { initPortfolio } from './js/portfolio.js';
 
 initContact();
-initPortfolio();
+initNav();
 initReveal();
 initHero();
 initScrollEffects();

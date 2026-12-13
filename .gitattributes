@@ -1,0 +1,13 @@
+# Normaliza quebras de linha (evita diffs falsos entre Windows e Linux)
+* text=auto eol=lf
+
+# Arquivos binários: nunca converter
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.zip binary

@@ -24,7 +24,9 @@ const SEQUENCE = [
 ];
 
 // BASE_URL respeita o "base" do vite.config.js (caminho relativo → funciona em subpastas)
-const HERO_VIDEO = `${import.meta.env.BASE_URL}videos/fluxen-hero.mp4`;
+// v2: vídeo próprio da Fluxen (fios de luz embaraçados que viram um fluxo), gerado no Higgsfield.
+// Nome novo para o cache de 7 dias da Vercel não servir o vídeo antigo.
+const HERO_VIDEO = `${import.meta.env.BASE_URL}videos/fluxen-hero-v2.mp4`;
 
 /**
  * Vídeo de fundo do hero. Só baixa o arquivo quando faz sentido:

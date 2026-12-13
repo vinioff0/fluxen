@@ -20,7 +20,7 @@
   align-items: end;
 }
 .section-head--tight {
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .eyebrow {
@@ -32,7 +32,7 @@
 }
 
 .h2 {
-  margin-top: 20px;
+  margin-top: 0;
   font-size: clamp(34px, 4.6vw, 64px);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -43,7 +43,7 @@
   margin-top: 0;
 }
 .h2--sm {
-  margin-top: 18px;
+  margin-top: 0;
   font-size: clamp(30px, 4.2vw, 58px);
 }
 

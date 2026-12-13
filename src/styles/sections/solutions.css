@@ -63,6 +63,21 @@
   margin-top: auto;
   padding-top: 12px;
 }
+/* Preço de entrada (só nos sites; valor confirmado pela Fluxen) */
+.solution__body .solution__price {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.solution__price strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.solution__price + .link-arrow {
+  padding-top: 8px;
+}
 
 /* Mock: site */
 .site-mock {

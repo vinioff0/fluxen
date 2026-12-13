@@ -119,7 +119,46 @@
   color: var(--text-muted);
 }
 
-/* ---- Demo 2 · agenda no celular ---- */
+/* ---- Demo 2 · sistema de agendamento real: botões de empresa e de tela ---- */
+.agenda-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.agenda-switch__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.agenda-chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.agenda-chip:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
+}
+.agenda-chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---- Demo 2 (antiga) · agenda no celular ---- */
 .demo-booking {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));

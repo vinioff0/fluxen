@@ -1,0 +1,40 @@
+# Dependências (recriadas com `npm install`)
+node_modules/
+
+# Versão de produção (gerada com `npm run build` pela hospedagem)
+dist/
+
+# Variáveis locais e segredos
+# O arquivo .env versionado contém SOMENTE dados públicos (domínio e WhatsApp).
+# Qualquer valor privado deve ir em .env.local, que nunca é enviado.
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Arquivos originais de referência (proposta, logo em alta, vídeo original de 6 MB).
+# Não fazem parte do site publicado; ficam só no seu computador.
+_referencia/
+
+# Logs e arquivos do sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor (mantém só as recomendações compartilhadas)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Hospedagem (pastas locais criadas pelas CLIs)
+.vercel
+.netlify
+
+# Configurações locais do Claude Code e cópias antigas do projeto
+.claude/
+fluxen-vercel/
+fluxen-site-github/
+fluxen-site-github.zip

@@ -1,24 +1,7 @@
 /**
- * Seção "Demonstrações": abas acessíveis + demo de agenda + demo de painel de pedidos.
- * Todos os dados são fictícios.
+ * Seção "Demonstrações": abas acessíveis + sistema de agendamento real + demo de painel de pedidos.
+ * Empresas e dados das demos são de exemplo.
  */
-
-// ---------- Dados da agenda ----------
-const DAYS = [
-  ['Seg', '12'],
-  ['Ter', '13'],
-  ['Qua', '14'],
-  ['Qui', '15'],
-  ['Sex', '16'],
-];
-const SLOTS = ['09:00', '09:45', '10:30', '11:15', '13:30', '14:15', '15:00', '15:45', '16:30'];
-const BUSY = {
-  0: ['09:45', '14:15'],
-  1: ['09:00', '10:30', '15:45'],
-  2: ['11:15'],
-  3: ['09:00', '09:45', '13:30', '16:30'],
-  4: ['15:00'],
-};
 
 // ---------- Dados do painel de pedidos ----------
 const COLUMNS = ['Novos', 'Em preparo', 'Prontos'];
@@ -44,7 +27,11 @@ function initTabs() {
   const hint = document.querySelector('[data-demo-hint]');
   const badge = document.querySelector('[data-demo-badge]');
   const badgeText = document.querySelector('[data-demo-badge-text]');
-  const BADGES = { real: 'Projeto real · Fluxen', ficticio: 'Demonstração · projeto fictício' };
+  const BADGES = {
+    real: 'Projeto real · Fluxen',
+    sistema: 'Sistema Fluxen · empresas de exemplo',
+    ficticio: 'Demonstração · projeto fictício',
+  };
 
   const select = (tab, focus = false) => {
     tabs.forEach((t) => {
@@ -54,9 +41,9 @@ function initTabs() {
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
     if (hint) hint.textContent = tab.dataset.hint;
-    // Selo honesto: o site é um projeto real; agenda e pedidos são fictícios
-    const kind = tab.dataset.badge === 'real' ? 'real' : 'ficticio';
-    badge?.classList.toggle('demo-badge--real', kind === 'real');
+    // Selo honesto: site real; agenda é o sistema real com empresas de exemplo; pedidos é fictício
+    const kind = tab.dataset.badge in BADGES ? tab.dataset.badge : 'ficticio';
+    badge?.classList.toggle('demo-badge--real', kind !== 'ficticio');
     if (badgeText) badgeText.textContent = BADGES[kind];
     if (focus) tab.focus();
   };
@@ -72,65 +59,29 @@ function initTabs() {
   });
 }
 
-// ---------- Agenda ----------
-function initBooking() {
-  const daysEl = document.querySelector('[data-booking-days]');
-  const slotsEl = document.querySelector('[data-booking-slots]');
-  const confirm = document.querySelector('[data-booking-confirm]');
-  if (!daysEl || !slotsEl || !confirm) return;
+// ---------- Agenda online: sistema real da Fluxen (empresas de exemplo) ----------
+const AGENDA_URL = 'https://fluxen-agendamento.vercel.app/';
 
-  const state = { day: 2, slot: '10:30', booked: false };
+function initAgendaDemo() {
+  const root = document.querySelector('[data-agenda-demo]');
+  if (!root) return;
+  const img = root.querySelector('[data-agenda-frame]');
+  const links = root.querySelectorAll('[data-agenda-link]');
+  const nome = root.querySelector('[data-agenda-nome]');
+  const desc = root.querySelector('[data-agenda-desc]');
+  const empresas = [...root.querySelectorAll('[data-empresa]')];
 
-  const render = () => {
-    const busy = BUSY[state.day] || [];
-    const slotOk = state.slot && !busy.includes(state.slot);
-
-    daysEl.replaceChildren(
-      ...DAYS.map(([dow, num], i) => {
-        const b = el('button', { type: 'button', className: 'day-btn' }, [
-          el('small', { textContent: dow }),
-          el('strong', { textContent: num }),
-        ]);
-        b.setAttribute('aria-pressed', String(state.day === i));
-        b.setAttribute('aria-label', `${dow} ${num}`);
-        b.addEventListener('click', () => {
-          Object.assign(state, { day: i, booked: false });
-          render();
-          daysEl.children[i].focus();
-        });
-        return b;
-      }),
-    );
-
-    slotsEl.replaceChildren(
-      ...SLOTS.map((time, i) => {
-        const disabled = busy.includes(time);
-        const b = el('button', { type: 'button', className: 'slot-btn', textContent: time, disabled });
-        b.setAttribute('aria-pressed', String(!disabled && state.slot === time));
-        b.setAttribute('aria-label', disabled ? `${time} indisponível` : time);
-        b.addEventListener('click', () => {
-          Object.assign(state, { slot: time, booked: false });
-          render();
-          slotsEl.children[i].focus();
-        });
-        return b;
-      }),
-    );
-
-    const dow = DAYS[state.day][0];
-    confirm.textContent = state.booked
-      ? `Solicitação enviada · ${dow} ${state.slot} ✓`
-      : slotOk
-        ? `Confirmar ${dow}, ${state.slot}`
-        : 'Escolha um horário';
-    confirm.onclick = () => {
-      if (!slotOk) return;
-      state.booked = true;
-      render();
-    };
+  const select = (empresa) => {
+    const url = `${AGENDA_URL}?empresa=${empresa.dataset.empresa}`;
+    empresas.forEach((b) => b.setAttribute('aria-pressed', String(b === empresa)));
+    links.forEach((a) => (a.href = url));
+    nome.textContent = empresa.dataset.nome;
+    desc.textContent = `${empresa.dataset.seg} · página de agendamento do cliente`;
+    // Imagem leve da tela inicial; o sistema de verdade abre ao clicar
+    if (img) img.src = `${import.meta.env.BASE_URL}images/projetos/agenda-${empresa.dataset.empresa}.webp`;
   };
 
-  render();
+  empresas.forEach((b) => b.addEventListener('click', () => select(b)));
 }
 
 // ---------- Painel de pedidos ----------
@@ -198,6 +149,6 @@ function initOrders() {
 
 export function initDemos() {
   initTabs();
-  initBooking();
+  initAgendaDemo();
   initOrders();
 }

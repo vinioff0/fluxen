@@ -163,6 +163,21 @@
   }
 }
 
+/* ---- Entrada do hero: só CSS, roda assim que a página pinta (não espera o JS) ---- */
+@keyframes fxHeroIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: fxHeroIn 0.9s var(--ease-out) var(--in-delay, 0ms) both;
+}
+
 /* ---- Revelação ao rolar (ativada só com JS, ver index.html) ---- */
 .js [data-reveal] {
   opacity: 0;

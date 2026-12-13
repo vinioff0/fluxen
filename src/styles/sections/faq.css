@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Prova (empresas reais, logo abaixo do hero) e Perguntas frequentes
+   ========================================================================== */
+
+/* ---- Faixa de prova ---- */
+.proof {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.proof__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: 28px;
+}
+.proof__label {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.proof__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proof__list a {
+  display: grid;
+  gap: 2px;
+  color: var(--text);
+  transition: color 0.2s;
+}
+.proof__list strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.proof__list span {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.proof__list a:hover strong {
+  color: var(--link-hi);
+}
+
+@media (max-width: 640px) {
+  .proof__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+    width: 100%;
+  }
+}
+
+/* ---- Perguntas frequentes ---- */
+.faq__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .faq__grid {
+    grid-template-columns: 5fr 7fr;
+  }
+  .faq__head {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+}
+.faq__head .lead {
+  margin-top: 24px;
+}
+
+.faq__list {
+  border-top: 1px solid var(--line-2);
+}
+.faq__item {
+  border-bottom: 1px solid var(--line-2);
+}
+.faq__item summary {
+  position: relative;
+  display: block;
+  padding: 24px 48px 24px 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+/* Sinal de + que vira − (duas barras desenhadas em CSS) */
+.faq__item summary::before,
+.faq__item summary::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--link);
+  transition: transform 0.3s var(--ease-out);
+}
+.faq__item summary::after {
+  transform: rotate(90deg);
+}
+.faq__item[open] summary::after {
+  transform: rotate(0deg);
+}
+.faq__item summary:hover {
+  color: var(--link-hi);
+}
+.faq__item p {
+  max-width: 60ch;
+  padding: 0 48px 26px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-lead);
+}

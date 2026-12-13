@@ -1,0 +1,7 @@
+dist
+node_modules
+package-lock.json
+public
+_referencia
+# HTML é formatado à mão: reformatar pode alterar espaços visíveis entre elementos inline
+*.html

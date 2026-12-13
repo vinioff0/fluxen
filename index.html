@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fluxen — Tecnologia que movimenta negócios</title>
+    <title>Fluxen · Tecnologia que movimenta negócios</title>
     <meta
       name="description"
       content="A Fluxen cria sites e sistemas personalizados que simplificam a rotina e organizam processos de pequenos e médios negócios."
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Fluxen" />
-    <meta property="og:title" content="Fluxen — Tecnologia que movimenta negócios" />
+    <meta property="og:title" content="Fluxen · Tecnologia que movimenta negócios" />
     <meta
       property="og:description"
       content="Sites e sistemas que simplificam a rotina, organizam processos e melhoram a experiência dos seus clientes."
@@ -64,13 +64,14 @@
     <!-- ============ CABEÇALHO ============ -->
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="#topo" aria-label="Fluxen — início">
+        <a class="brand" href="#topo" aria-label="Fluxen, início">
           <img class="brand__logo" src="/images/fluxen-logo.png" alt="Fluxen" width="400" height="96" />
         </a>
-        <nav class="site-nav" aria-label="Principal">
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
           <a href="#dores">Rotina</a>
           <a href="#solucoes">Soluções</a>
           <a href="#projetos">Projetos</a>
+          <a href="#agendamento">Agendamento</a>
           <a href="#processo">Como funciona</a>
           <a href="#demos">Demonstrações</a>
         </nav>
@@ -83,6 +84,11 @@
         >
           Converse com a Fluxen
         </a>
+        <!-- Menu do celular (abaixo de 900px a navegação vira um painel; ver src/js/nav.js) -->
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
+          <span class="nav-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+          <span class="visually-hidden" data-nav-label>Abrir menu</span>
+        </button>
       </div>
     </header>
 
@@ -99,7 +105,7 @@
             loop
             playsinline
             preload="none"
-            poster="/videos/fluxen-hero-poster.jpg"
+            poster="/videos/fluxen-hero-v2-poster.jpg"
             width="1280"
             height="720"
           ></video>
@@ -107,20 +113,17 @@
         </div>
 
         <div class="container hero__inner">
+          <!-- Entrada do hero só com CSS (.hero-in): o título aparece mesmo antes do JavaScript carregar -->
           <div class="hero__copy">
-            <div class="badge" data-reveal>
-              <span class="badge__dot"></span>
-              Tecnologia que movimenta negócios
-            </div>
-            <h1 class="hero__title" data-reveal data-delay="80">
+            <h1 class="hero__title hero-in">
               Sua empresa não precisa funcionar no
               <span class="strike">improviso<span class="strike__line" aria-hidden="true"></span></span>.
             </h1>
-            <p class="hero__lead" data-reveal data-delay="160">
+            <p class="hero__lead hero-in" style="--in-delay: 120ms">
               Criamos sites e sistemas que simplificam a rotina, organizam processos e ajudam empresas a
               oferecer uma experiência melhor aos seus clientes.
             </p>
-            <div class="hero__actions" data-reveal data-delay="240">
+            <div class="hero__actions hero-in" style="--in-delay: 220ms">
               <a class="btn btn--primary btn--lg btn--glow" href="#solucoes">
                 Conheça nossas soluções <span aria-hidden="true">↓</span>
               </a>
@@ -276,18 +279,30 @@
         </div>
       </section>
 
+      <!-- ============ PROVA: empresas reais com site da Fluxen (logo abaixo do hero) ============ -->
+      <section class="proof" aria-label="Empresas atendidas pela Fluxen">
+        <div class="container proof__inner">
+          <p class="proof__label">Empresas que já estão no ar com a Fluxen</p>
+          <ul class="proof__list">
+            <li><a href="#projetos"><strong>AutoCenter Palhoça</strong><span>Centro automotivo</span></a></li>
+            <li><a href="#projetos"><strong>Gera Auto Peças</strong><span>Loja de autopeças</span></a></li>
+            <li><a href="#projetos"><strong>Odontologia Afetiva</strong><span>Odontopediatria</span></a></li>
+            <li><a href="#projetos"><strong>Divina Pele</strong><span>Clínica de estética</span></a></li>
+          </ul>
+        </div>
+      </section>
+
       <!-- ============ 01 · DORES ============ -->
       <section id="dores" class="section" aria-labelledby="dores-t">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow" data-reveal>01 — O dia a dia</div>
               <h2 id="dores-t" class="h2" data-reveal data-delay="80" style="max-width: 15ch">
                 O trabalho já é complexo. Seus processos não precisam ser.
               </h2>
             </div>
             <p class="lead" data-reveal data-delay="160">
-              Muitas empresas crescem apoiadas em conversas, anotações e planilhas. Funciona — até o dia em
+              Muitas empresas crescem apoiadas em conversas, anotações e planilhas. Funciona, até o dia em
               que a rotina começa a depender da memória de alguém.
             </p>
           </div>
@@ -302,7 +317,7 @@
               <div class="card__body">
                 <h3>Agendamentos por mensagem</h3>
                 <p>
-                  Cada horário vira uma conversa de idas e vindas — e a agenda real fica na cabeça de quem
+                  Cada horário vira uma conversa de idas e vindas, e a agenda real fica na cabeça de quem
                   responde.
                 </p>
               </div>
@@ -374,7 +389,7 @@
               <div class="card__body">
                 <h3>Presença digital que não representa</h3>
                 <p>
-                  O atendimento é ótimo pessoalmente, mas quem procura a empresa on-line encontra pouco — ou
+                  O atendimento é ótimo pessoalmente, mas quem procura a empresa on-line encontra pouco ou
                   nada.
                 </p>
               </div>
@@ -409,7 +424,6 @@
 
             <article class="card card--impact" data-reveal data-delay="160">
               <div>
-                <div class="eyebrow">O impacto</div>
                 <h3>O improviso cobra seu preço em silêncio.</h3>
               </div>
               <ul class="dot-list">
@@ -427,7 +441,6 @@
         <div class="transform__sticky">
           <div class="container transform__grid">
             <div>
-              <div class="eyebrow">02 — A transformação</div>
               <h2 id="tr-t" class="h2 h2--sm" style="max-width: 14ch">
                 Menos improviso. Mais clareza para trabalhar.
               </h2>
@@ -539,13 +552,12 @@
       <!-- ============ 03 · SOLUÇÕES ============ -->
       <section id="solucoes" class="section" aria-labelledby="sol-t">
         <div class="container">
-          <div class="eyebrow" data-reveal>03 — Soluções</div>
           <div class="section-head section-head--tight">
             <h2 id="sol-t" class="h2" data-reveal data-delay="80" style="max-width: 14ch">
               Soluções feitas para a sua operação.
             </h2>
             <p class="lead" data-reveal data-delay="160">
-              Cada projeto parte de como a sua empresa realmente trabalha — não de um modelo pronto.
+              Cada projeto parte de como a sua empresa realmente trabalha, não de um modelo pronto.
             </p>
           </div>
 
@@ -572,6 +584,7 @@
                   Sites que apresentam a empresa com clareza e ajudam clientes a encontrar informações e entrar
                   em contato.
                 </p>
+                <p class="solution__price">A partir de <strong>R$ 450</strong></p>
                 <a class="link-arrow" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="sites" target="_blank" rel="noopener">
                   Conversar sobre sites <span aria-hidden="true">→</span>
                 </a>
@@ -655,9 +668,9 @@
       </section>
 
       <!-- ============ PROJETOS EM DESTAQUE (portfólio real) ============
-           Prévia ao vivo de cada site via iframe isolado (sandbox, sem interação), renderizado
-           a 1440×900 e reduzido para caber no card (ver src/js/portfolio.js). Os quatro sites
-           permitem incorporação (sem X-Frame-Options/CSP frame-ancestors). -->
+           Captura da tela inicial de cada site (public/images/projetos/*.webp, 1440×900 reduzida
+           para 1200px). Mais leve que carregar o site inteiro; o clique abre o site de verdade.
+           Para atualizar uma captura: refazer o print em 1440×900 e converter para WebP. -->
       <section id="projetos" class="section" aria-labelledby="proj-t">
         <div class="container">
           <div class="section-head">
@@ -675,21 +688,7 @@
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>autocenterpalhoca.vercel.app</em></span>
                 <span class="project__shot">
-                  <iframe
-                    class="project__frame"
-                    src="https://autocenterpalhoca.vercel.app/"
-                    title="Prévia do site AutoCenter Palhoça"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    sandbox="allow-scripts allow-same-origin"
-                    allow=""
-                    referrerpolicy="no-referrer"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    data-project-frame
-                  ></iframe>
-                  <span class="project__pending">Carregando prévia…</span>
+                  <img class="project__img" src="/images/projetos/autocenterpalhoca.webp" alt="Tela inicial do site AutoCenter Palhoça" width="1200" height="750" loading="lazy" decoding="async" />
                 </span>
                 <a class="project__cover" href="https://autocenterpalhoca.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
               </div>
@@ -715,21 +714,7 @@
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>geraautopecas.vercel.app</em></span>
                 <span class="project__shot">
-                  <iframe
-                    class="project__frame"
-                    src="https://geraautopecas.vercel.app/"
-                    title="Prévia do site Gera Auto Peças"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    sandbox="allow-scripts allow-same-origin"
-                    allow=""
-                    referrerpolicy="no-referrer"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    data-project-frame
-                  ></iframe>
-                  <span class="project__pending">Carregando prévia…</span>
+                  <img class="project__img" src="/images/projetos/geraautopecas.webp" alt="Tela inicial do site Gera Auto Peças" width="1200" height="750" loading="lazy" decoding="async" />
                 </span>
                 <a class="project__cover" href="https://geraautopecas.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
               </div>
@@ -755,21 +740,7 @@
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>odontologiaafetiva.vercel.app</em></span>
                 <span class="project__shot">
-                  <iframe
-                    class="project__frame"
-                    src="https://odontologiaafetiva.vercel.app/"
-                    title="Prévia do site Odontologia Afetiva"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    sandbox="allow-scripts allow-same-origin"
-                    allow=""
-                    referrerpolicy="no-referrer"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    data-project-frame
-                  ></iframe>
-                  <span class="project__pending">Carregando prévia…</span>
+                  <img class="project__img" src="/images/projetos/odontologiaafetiva.webp" alt="Tela inicial do site Odontologia Afetiva" width="1200" height="750" loading="lazy" decoding="async" />
                 </span>
                 <a class="project__cover" href="https://odontologiaafetiva.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
               </div>
@@ -795,21 +766,7 @@
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>divinapelecombr.vercel.app</em></span>
                 <span class="project__shot">
-                  <iframe
-                    class="project__frame"
-                    src="https://divinapelecombr.vercel.app/"
-                    title="Prévia do site Divina Pele"
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    sandbox="allow-scripts allow-same-origin"
-                    allow=""
-                    referrerpolicy="no-referrer"
-                    tabindex="-1"
-                    aria-hidden="true"
-                    data-project-frame
-                  ></iframe>
-                  <span class="project__pending">Carregando prévia…</span>
+                  <img class="project__img" src="/images/projetos/divinapele.webp" alt="Tela inicial do site Divina Pele" width="1200" height="750" loading="lazy" decoding="async" />
                 </span>
                 <a class="project__cover" href="https://divinapelecombr.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
               </div>
@@ -834,10 +791,115 @@
         </div>
       </section>
 
+      <!-- ============ SISTEMA DE AGENDAMENTO (produto Fluxen, empresas de exemplo) ============
+           Mesmo esquema do portfólio: prévia ao vivo em iframe isolado, reduzida para caber no card.
+           Clicar na prévia ou no botão abre o sistema em tela inteira, em nova guia. -->
+      <section id="agendamento" class="section" aria-labelledby="agd-t">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="agd-t" class="h2 section-head__title" data-reveal style="max-width: 16ch">
+              Sistema de agendamento online
+            </h2>
+            <p class="lead" data-reveal data-delay="80">
+              O cliente escolhe serviço, profissional e horário em menos de um minuto, sem troca de mensagens.
+              Veja o mesmo sistema adaptado para três segmentos. As empresas são de exemplo: abra e teste à
+              vontade.
+            </p>
+          </div>
+
+
+          <ul class="project-grid project-grid--3">
+            <li class="project" data-reveal>
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
+                <span class="project__shot">
+                  <img class="project__img" src="/images/projetos/agenda-barbearia.webp" alt="Tela inicial do sistema de agendamento para barbearia" width="1200" height="750" loading="lazy" decoding="async" />
+                </span>
+                <a class="project__cover" href="https://fluxen-agendamento.vercel.app/?empresa=barbearia" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">Barbearia</h3>
+                  <p class="project__segment">Corte, barba e equipe</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://fluxen-agendamento.vercel.app/?empresa=barbearia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Abrir sistema de agendamento para barbearia (abre em nova guia)"
+                >
+                  Abrir sistema
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="project" data-reveal data-delay="80">
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
+                <span class="project__shot">
+                  <img class="project__img" src="/images/projetos/agenda-estetica.webp" alt="Tela inicial do sistema de agendamento para estética" width="1200" height="750" loading="lazy" decoding="async" />
+                </span>
+                <a class="project__cover" href="https://fluxen-agendamento.vercel.app/?empresa=estetica" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">Estética</h3>
+                  <p class="project__segment">Procedimentos</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://fluxen-agendamento.vercel.app/?empresa=estetica"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Abrir sistema de agendamento para estética (abre em nova guia)"
+                >
+                  Abrir sistema
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+
+            <li class="project" data-reveal data-delay="160">
+              <div class="project__media">
+                <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
+                <span class="project__shot">
+                  <img class="project__img" src="/images/projetos/agenda-clinica.webp" alt="Tela inicial do sistema de agendamento para clínica" width="1200" height="750" loading="lazy" decoding="async" />
+                </span>
+                <a class="project__cover" href="https://fluxen-agendamento.vercel.app/?empresa=clinica" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+              </div>
+              <div class="project__body">
+                <div>
+                  <h3 class="project__name">Clínica</h3>
+                  <p class="project__segment">Consultas e exames</p>
+                </div>
+                <a
+                  class="project__link"
+                  href="https://fluxen-agendamento.vercel.app/?empresa=clinica"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Abrir sistema de agendamento para clínica (abre em nova guia)"
+                >
+                  Abrir sistema
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+
+          <p class="agenda-note" data-reveal>
+            Também tem o painel da empresa, com a agenda do dia e o faturamento previsto.
+            <a href="https://fluxen-agendamento.vercel.app/?empresa=barbearia#painel" target="_blank" rel="noopener noreferrer">
+              Ver o painel <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
       <!-- ============ 04 · PROCESSO ============ -->
       <section id="processo" class="section" aria-labelledby="proc-t" data-process>
         <div class="container">
-          <div class="eyebrow" data-reveal>04 — Como funciona</div>
           <h2 id="proc-t" class="h2 h2--spaced" data-reveal data-delay="80" style="max-width: 16ch">
             Um processo simples, do problema à solução em uso.
           </h2>
@@ -873,100 +935,65 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow" data-reveal>05 — Projetos demonstrativos</div>
               <h2 id="demo-t" class="h2" data-reveal data-delay="80" style="max-width: 14ch">
                 Veja como pode funcionar.
               </h2>
             </div>
             <p class="lead" data-reveal data-delay="160">
-              Um site real desenvolvido pela Fluxen e exemplos interativos de agenda e pedidos. Na agenda e no
-              painel de pedidos, empresas, nomes e dados são fictícios.
+              Teste por conta própria: o nosso sistema de agendamento funcionando e um exemplo de painel de
+              pedidos. Empresas, nomes e dados são de exemplo.
             </p>
           </div>
 
           <div class="tabs" role="tablist" aria-label="Demonstrações" data-reveal data-tabs>
-            <button class="tab" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true"
-              data-hint="Site da Gera Auto Peças, loja de autopeças em Palhoça (SC)" data-badge="real">Site profissional</button>
-            <button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false" tabindex="-1"
-              data-hint="Toque em um dia e em um horário" data-badge="ficticio">Agenda online</button>
+            <button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="true"
+              data-hint="Escolha a empresa; clique na prévia para abrir" data-badge="sistema">Agenda online</button>
             <button class="tab" role="tab" id="tab-pedidos" aria-controls="panel-pedidos" aria-selected="false" tabindex="-1"
               data-hint="Clique nos botões para mover os pedidos" data-badge="ficticio">Sistema de pedidos</button>
           </div>
 
           <div class="demo-frame">
             <div class="demo-frame__top">
-              <span class="demo-badge demo-badge--real" data-demo-badge><span></span><b data-demo-badge-text>Projeto real · Fluxen</b></span>
+              <span class="demo-badge demo-badge--real" data-demo-badge><span></span><b data-demo-badge-text>Sistema Fluxen · empresas de exemplo</b></span>
               <span class="demo-frame__hint" data-demo-hint aria-live="polite">
-                Site da Gera Auto Peças, loja de autopeças em Palhoça (SC)
+                Escolha a empresa; clique na prévia para abrir
               </span>
             </div>
 
-            <!-- Demo 1 · Site profissional: projeto real (Gera Auto Peças) ao vivo em iframe isolado -->
-            <div class="demo-panel" role="tabpanel" id="panel-site" aria-labelledby="tab-site" tabindex="0">
-              <div class="demo-live">
+            <!-- Demo 2 · Agenda online: o sistema de agendamento da Fluxen ao vivo (empresas de exemplo).
+                 Os botões trocam a empresa; ver initAgendaDemo em src/js/demos.js -->
+            <div class="demo-panel" role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0">
+              <div class="demo-live" data-agenda-demo>
+                <div class="agenda-switch">
+                  <div class="agenda-switch__group" role="group" aria-label="Tipo de empresa">
+                    <button type="button" class="agenda-chip" aria-pressed="true" data-empresa="barbearia" data-nome="Corte Certo Barbearia" data-seg="Barbearia">Barbearia</button>
+                    <button type="button" class="agenda-chip" aria-pressed="false" data-empresa="estetica" data-nome="Lumi Estética" data-seg="Estética">Estética</button>
+                    <button type="button" class="agenda-chip" aria-pressed="false" data-empresa="clinica" data-nome="Sorriso Clínica Odontológica" data-seg="Clínica">Clínica</button>
+                  </div>
+                </div>
                 <div class="project__media demo-live__media">
-                  <span class="project__bar"><span></span><span></span><span></span><em>geraautopecas.vercel.app</em></span>
+                  <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
                   <span class="project__shot">
-                    <iframe
-                      class="project__frame"
-                      src="https://geraautopecas.vercel.app/"
-                      title="Prévia do site Gera Auto Peças"
-                      width="1440"
-                      height="900"
-                      loading="lazy"
-                      sandbox="allow-scripts allow-same-origin"
-                      allow=""
-                      referrerpolicy="no-referrer"
-                      tabindex="-1"
-                      aria-hidden="true"
-                      data-project-frame
-                    ></iframe>
-                    <span class="project__pending">Carregando prévia…</span>
+                    <img class="project__img" src="/images/projetos/agenda-barbearia.webp" alt="Tela inicial do sistema de agendamento" width="1200" height="750" loading="lazy" decoding="async" data-agenda-frame />
                   </span>
-                  <a class="project__cover" href="https://geraautopecas.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+                  <a class="project__cover" href="https://fluxen-agendamento.vercel.app/?empresa=barbearia" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-agenda-link></a>
                 </div>
                 <div class="demo-live__foot">
                   <div>
-                    <strong>Gera Auto Peças</strong>
-                    <span>Loja de autopeças · Palhoça, SC</span>
+                    <strong data-agenda-nome>Corte Certo Barbearia</strong>
+                    <span data-agenda-desc>Barbearia · página de agendamento do cliente</span>
                   </div>
                   <a
                     class="project__link"
-                    href="https://geraautopecas.vercel.app/"
+                    href="https://fluxen-agendamento.vercel.app/?empresa=barbearia"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Ver projeto Gera Auto Peças (abre em nova guia)"
+                    aria-label="Abrir sistema em tela inteira (abre em nova guia)"
+                    data-agenda-link
                   >
-                    Ver projeto
+                    Abrir em tela inteira
                     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Demo 2 · Agenda online -->
-            <div class="demo-panel" role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0" hidden>
-              <div class="demo-booking">
-                <div class="phone">
-                  <div class="phone__screen">
-                    <div class="phone__kicker">BARBEARIA NORTE</div>
-                    <div class="phone__title">Escolha um horário</div>
-                    <div class="phone__sub">Corte e barba · 45 min</div>
-                    <div class="phone__days" data-booking-days></div>
-                    <div class="phone__slots" data-booking-slots></div>
-                    <button class="phone__confirm" type="button" data-booking-confirm aria-live="polite">
-                      Escolha um horário
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <div class="demo-booking__title">O cliente escolhe. A agenda se organiza.</div>
-                  <ul class="dot-list dot-list--lg">
-                    <li>Só aparecem os horários realmente disponíveis.</li>
-                    <li>Solicitações chegam organizadas para a equipe.</li>
-                    <li>Menos conversa de ida e volta para marcar um horário.</li>
-                  </ul>
-                  <p class="demo-booking__note">Toque em um dia e em um horário para testar.</p>
                 </div>
               </div>
             </div>
@@ -985,17 +1012,72 @@
         </div>
       </section>
 
+      <!-- ============ PERGUNTAS FREQUENTES (respostas confirmadas pela Fluxen) ============ -->
+      <section id="duvidas" class="section faq" aria-labelledby="faq-t">
+        <div class="container faq__grid">
+          <div class="faq__head">
+            <h2 id="faq-t" class="h2" data-reveal style="max-width: 12ch">Antes de começar</h2>
+            <p class="lead" data-reveal data-delay="80">
+              As dúvidas que mais aparecem na primeira conversa. Ficou alguma? É só chamar no WhatsApp.
+            </p>
+          </div>
+          <div class="faq__list" data-reveal data-delay="120">
+            <details class="faq__item" open>
+              <summary>Quanto custa um projeto?</summary>
+              <p data-faq-preco>
+                Sites profissionais começam a partir de R$ 450. O valor final depende do que a sua empresa precisa:
+                na primeira conversa a gente entende o projeto e passa o orçamento, sem compromisso.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Quanto tempo leva para ficar pronto?</summary>
+              <p>
+                Depende do tamanho do projeto. O prazo é combinado com você na primeira conversa, antes de qualquer
+                trabalho começar.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Preciso entender de tecnologia?</summary>
+              <p>
+                Não. Você conta como a sua empresa funciona e a Fluxen cuida da parte técnica, do começo até o site
+                ou sistema estar no ar.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>E o domínio e a hospedagem?</summary>
+              <p>
+                O primeiro ano de domínio e hospedagem fica por conta da Fluxen. Você não precisa contratar nada
+                para o site entrar no ar.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>E depois que o site estiver pronto?</summary>
+              <p>
+                A Fluxen oferece um plano de manutenção mensal para mudanças, ajustes e suporte, para o site
+                continuar sempre em dia.
+              </p>
+            </details>
+            <details class="faq__item">
+              <summary>Funciona bem no celular?</summary>
+              <p>
+                Sim. A maioria dos clientes vai acessar pelo celular, então cada projeto é pensado e testado para a
+                tela pequena.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ 06 · CONTATO ============ -->
       <section id="contato" class="cta" aria-labelledby="cta-t">
         <div class="cta__glow" aria-hidden="true"></div>
         <div class="container cta__inner">
-          <div class="eyebrow" data-reveal>06 — Vamos começar</div>
           <h2 id="cta-t" class="cta__title" data-reveal data-delay="80">
             Qual parte da rotina da sua empresa poderia ser mais simples?
           </h2>
           <p class="cta__lead" data-reveal data-delay="160">
             Conte qual processo hoje toma mais tempo do que deveria. A gente conversa, entende o contexto e mostra
-            caminhos possíveis — sem compromisso.
+            caminhos possíveis, sem compromisso.
           </p>
           <a
             class="btn btn--primary btn--xl btn--glow"
