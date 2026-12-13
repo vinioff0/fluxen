@@ -75,8 +75,28 @@
   letter-spacing: -0.02em;
   color: var(--text);
 }
-.solution__price + .link-arrow {
+.solution__price + .link-arrow,
+.solution__perk + .link-arrow {
   padding-top: 8px;
+}
+/* Alterações incluídas na mensalidade */
+.solution__body .solution__perk {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.solution__perk::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 9px;
+  height: 5px;
+  border-left: 1.5px solid var(--link);
+  border-bottom: 1.5px solid var(--link);
+  transform: rotate(-45deg);
 }
 
 /* Mock: site */
