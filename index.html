@@ -1043,31 +1043,68 @@
               </h2>
             </div>
             <p class="lead" data-reveal data-delay="160">
-              Teste por conta própria: o nosso sistema de agendamento e o cardápio digital funcionando, e um
-              exemplo de painel de pedidos. Empresas, nomes e dados são de exemplo.
+              Teste por conta própria: um site feito para um cliente de verdade, o nosso sistema de agendamento
+              e o cardápio digital com pedidos online. Na agenda e no cardápio, empresas e dados são de exemplo.
             </p>
           </div>
 
           <div class="tabs" role="tablist" aria-label="Demonstrações" data-reveal data-tabs>
-            <button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="true"
-              data-hint="Escolha a empresa; clique na prévia para abrir" data-badge="sistema">Agenda online</button>
+            <button class="tab" role="tab" id="tab-site" aria-controls="panel-site" aria-selected="true"
+              data-hint="Escolha o cliente; clique na prévia para abrir" data-badge="real">Site profissional</button>
+            <button class="tab" role="tab" id="tab-agenda" aria-controls="panel-agenda" aria-selected="false" tabindex="-1"
+              data-hint="Escolha a empresa; clique na prévia para abrir" data-badge="sistema">Agendamento online</button>
             <button class="tab" role="tab" id="tab-cardapio" aria-controls="panel-cardapio" aria-selected="false" tabindex="-1"
-              data-hint="Escolha o restaurante; clique na prévia para abrir" data-badge="sistema">Cardápio digital</button>
-            <button class="tab" role="tab" id="tab-pedidos" aria-controls="panel-pedidos" aria-selected="false" tabindex="-1"
-              data-hint="Clique nos botões para mover os pedidos" data-badge="ficticio">Painel de pedidos</button>
+              data-hint="Escolha o restaurante; clique na prévia para abrir" data-badge="sistema">Cardápio e pedidos</button>
           </div>
 
           <div class="demo-frame">
             <div class="demo-frame__top">
-              <span class="demo-badge demo-badge--real" data-demo-badge><span></span><b data-demo-badge-text>Sistema Fluxen · empresas de exemplo</b></span>
+              <span class="demo-badge demo-badge--real" data-demo-badge><span></span><b data-demo-badge-text>Projeto real · Fluxen</b></span>
               <span class="demo-frame__hint" data-demo-hint aria-live="polite">
-                Escolha a empresa; clique na prévia para abrir
+                Escolha o cliente; clique na prévia para abrir
               </span>
             </div>
 
-            <!-- Demo 2 · Agenda online: o sistema de agendamento da Fluxen ao vivo (empresas de exemplo).
-                 Os botões trocam a empresa; ver initAgendaDemo em src/js/demos.js -->
-            <div class="demo-panel" role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0">
+            <!-- Três exemplos reais da Fluxen com o mesmo componente (initLiveDemo em src/js/demos.js):
+                 site de cliente real, agendamento e cardápio com pedidos (empresas de exemplo). -->
+            <div class="demo-panel" role="tabpanel" id="panel-site" aria-labelledby="tab-site" tabindex="0">
+              <div class="demo-live" data-agenda-demo data-desc="site feito pela Fluxen">
+                <div class="agenda-switch">
+                  <div class="agenda-switch__group" role="group" aria-label="Cliente">
+                    <button type="button" class="agenda-chip" aria-pressed="true" data-empresa="autocenter" data-href="https://autocenterpalhoca.vercel.app/" data-src="autocenterpalhoca" data-nome="AutoCenter Palhoça" data-seg="Centro automotivo">AutoCenter</button>
+                    <button type="button" class="agenda-chip" aria-pressed="false" data-empresa="gera" data-href="https://geraautopecas.vercel.app/" data-src="geraautopecas" data-nome="Gera Auto Peças" data-seg="Loja de autopeças">Gera Auto Peças</button>
+                    <button type="button" class="agenda-chip" aria-pressed="false" data-empresa="odonto" data-href="https://odontologiaafetiva.vercel.app/" data-src="odontologiaafetiva" data-nome="Odontologia Afetiva" data-seg="Odontopediatria">Odontologia Afetiva</button>
+                    <button type="button" class="agenda-chip" aria-pressed="false" data-empresa="divina" data-href="https://divinapelecombr.vercel.app/" data-src="divinapele" data-nome="Divina Pele" data-seg="Clínica de estética">Divina Pele</button>
+                  </div>
+                </div>
+                <div class="project__media demo-live__media">
+                  <span class="project__bar"><span></span><span></span><span></span><em data-agenda-bar>autocenterpalhoca.vercel.app</em></span>
+                  <span class="project__shot">
+                    <img class="project__img" src="/images/projetos/autocenterpalhoca.webp" alt="Tela inicial: AutoCenter Palhoça" width="1200" height="750" loading="lazy" decoding="async" data-agenda-frame />
+                  </span>
+                  <a class="project__cover" href="https://autocenterpalhoca.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-agenda-link></a>
+                </div>
+                <div class="demo-live__foot">
+                  <div>
+                    <strong data-agenda-nome>AutoCenter Palhoça</strong>
+                    <span data-agenda-desc>Centro automotivo · site feito pela Fluxen</span>
+                  </div>
+                  <a
+                    class="project__link"
+                    href="https://autocenterpalhoca.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Abrir site em tela inteira (abre em nova guia)"
+                    data-agenda-link
+                  >
+                    Abrir em tela inteira
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-panel" role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda" tabindex="0" hidden>
               <div class="demo-live" data-agenda-demo>
                 <div class="agenda-switch">
                   <div class="agenda-switch__group" role="group" aria-label="Tipo de empresa">
@@ -1077,9 +1114,9 @@
                   </div>
                 </div>
                 <div class="project__media demo-live__media">
-                  <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
+                  <span class="project__bar"><span></span><span></span><span></span><em data-agenda-bar>fluxen-agendamento.vercel.app</em></span>
                   <span class="project__shot">
-                    <img class="project__img" src="/images/projetos/agenda-barbearia.webp" alt="Tela inicial do sistema de agendamento" width="1200" height="750" loading="lazy" decoding="async" data-agenda-frame />
+                    <img class="project__img" src="/images/projetos/agenda-barbearia.webp" alt="Tela inicial: Corte Certo Barbearia" width="1200" height="750" loading="lazy" decoding="async" data-agenda-frame />
                   </span>
                   <a class="project__cover" href="https://fluxen-agendamento.vercel.app/?empresa=barbearia" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-agenda-link></a>
                 </div>
@@ -1093,7 +1130,7 @@
                     href="https://fluxen-agendamento.vercel.app/?empresa=barbearia"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Abrir sistema em tela inteira (abre em nova guia)"
+                    aria-label="Abrir sistema de agendamento em tela inteira (abre em nova guia)"
                     data-agenda-link
                   >
                     Abrir em tela inteira
@@ -1103,10 +1140,8 @@
               </div>
             </div>
 
-            <!-- Demo · Cardápio digital: o sistema de pedidos da Fluxen ao vivo (restaurantes de exemplo).
-                 Mesmo componente da agenda (initLiveDemo em src/js/demos.js) -->
             <div class="demo-panel" role="tabpanel" id="panel-cardapio" aria-labelledby="tab-cardapio" tabindex="0" hidden>
-              <div class="demo-live" data-agenda-demo data-url="https://fluxen-cardapio-e-sistema-de-pedido.vercel.app/?r=" data-img="pedidos-" data-desc="cardápio digital do cliente">
+              <div class="demo-live" data-agenda-demo data-url="https://fluxen-cardapio-e-sistema-de-pedido.vercel.app/?r=" data-img="pedidos-" data-desc="cardápio com pedidos online">
                 <div class="agenda-switch">
                   <div class="agenda-switch__group" role="group" aria-label="Tipo de restaurante">
                     <button type="button" class="agenda-chip" aria-pressed="true" data-empresa="hamburgueria" data-nome="Brasa Burger" data-seg="Hamburgueria">Hamburgueria</button>
@@ -1115,16 +1150,16 @@
                   </div>
                 </div>
                 <div class="project__media demo-live__media">
-                  <span class="project__bar"><span></span><span></span><span></span><em>fluxen-cardapio-e-sistema-de-pedido.vercel.app</em></span>
+                  <span class="project__bar"><span></span><span></span><span></span><em data-agenda-bar>fluxen-cardapio-e-sistema-de-pedido.vercel.app</em></span>
                   <span class="project__shot">
-                    <img class="project__img" src="/images/projetos/pedidos-hamburgueria.webp" alt="Tela inicial do cardápio digital" width="1200" height="750" loading="lazy" decoding="async" data-agenda-frame />
+                    <img class="project__img" src="/images/projetos/pedidos-hamburgueria.webp" alt="Tela inicial: Brasa Burger" width="1200" height="750" loading="lazy" decoding="async" data-agenda-frame />
                   </span>
                   <a class="project__cover" href="https://fluxen-cardapio-e-sistema-de-pedido.vercel.app/?r=hamburgueria" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" data-agenda-link></a>
                 </div>
                 <div class="demo-live__foot">
                   <div>
                     <strong data-agenda-nome>Brasa Burger</strong>
-                    <span data-agenda-desc>Hamburgueria · cardápio digital do cliente</span>
+                    <span data-agenda-desc>Hamburgueria · cardápio com pedidos online</span>
                   </div>
                   <a
                     class="project__link"
@@ -1138,16 +1173,6 @@
                     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9" /></svg>
                   </a>
                 </div>
-              </div>
-            </div>
-            <!-- Demo 3 · Painel de pedidos -->
-            <div class="demo-panel" role="tabpanel" id="panel-pedidos" aria-labelledby="tab-pedidos" tabindex="0" hidden>
-              <div class="board">
-                <div class="board__head">
-                  <div><strong>Brasa Burger</strong><em>painel de pedidos</em></div>
-                  <span class="board__live"><span></span>Recebendo pedidos</span>
-                </div>
-                <div class="board__cols" data-orders></div>
               </div>
             </div>
           </div>
