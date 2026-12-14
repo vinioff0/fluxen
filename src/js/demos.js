@@ -59,12 +59,18 @@ function initTabs() {
   });
 }
 
-// ---------- Agenda online: sistema real da Fluxen (empresas de exemplo) ----------
-const AGENDA_URL = 'https://fluxen-agendamento.vercel.app/';
+// ---------- Sistemas reais da Fluxen (agenda e cardápio), com empresas de exemplo ----------
+// Cada bloco [data-agenda-demo] pode definir data-url, data-img e data-desc; sem eles, vale a agenda.
+const AGENDA_URL = 'https://fluxen-agendamento.vercel.app/?empresa=';
 
-function initAgendaDemo() {
-  const root = document.querySelector('[data-agenda-demo]');
-  if (!root) return;
+function initLiveDemos() {
+  document.querySelectorAll('[data-agenda-demo]').forEach(initLiveDemo);
+}
+
+function initLiveDemo(root) {
+  const baseUrl = root.dataset.url || AGENDA_URL;
+  const imgPrefix = root.dataset.img || 'agenda-';
+  const descSuffix = root.dataset.desc || 'página de agendamento do cliente';
   const img = root.querySelector('[data-agenda-frame]');
   const links = root.querySelectorAll('[data-agenda-link]');
   const nome = root.querySelector('[data-agenda-nome]');
@@ -72,13 +78,13 @@ function initAgendaDemo() {
   const empresas = [...root.querySelectorAll('[data-empresa]')];
 
   const select = (empresa) => {
-    const url = `${AGENDA_URL}?empresa=${empresa.dataset.empresa}`;
+    const url = `${baseUrl}${empresa.dataset.empresa}`;
     empresas.forEach((b) => b.setAttribute('aria-pressed', String(b === empresa)));
     links.forEach((a) => (a.href = url));
     nome.textContent = empresa.dataset.nome;
-    desc.textContent = `${empresa.dataset.seg} · página de agendamento do cliente`;
+    desc.textContent = `${empresa.dataset.seg} · ${descSuffix}`;
     // Imagem leve da tela inicial; o sistema de verdade abre ao clicar
-    if (img) img.src = `${import.meta.env.BASE_URL}images/projetos/agenda-${empresa.dataset.empresa}.webp`;
+    if (img) img.src = `${import.meta.env.BASE_URL}images/projetos/${imgPrefix}${empresa.dataset.empresa}.webp`;
   };
 
   empresas.forEach((b) => b.addEventListener('click', () => select(b)));
@@ -149,6 +155,6 @@ function initOrders() {
 
 export function initDemos() {
   initTabs();
-  initAgendaDemo();
+  initLiveDemos();
   initOrders();
 }

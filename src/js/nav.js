@@ -1,5 +1,5 @@
 /**
- * Menu do celular: o botão abre e fecha a navegação (abaixo de 900px).
+ * Menu do celular: o botão abre e fecha a navegação (abaixo de 1100px).
  * Fecha ao escolher um link, ao apertar Esc ou ao tocar fora do cabeçalho.
  */
 export function initNav() {
@@ -29,5 +29,5 @@ export function initNav() {
     if (!header.contains(e.target)) setOpen(false);
   });
   // Ao voltar para a largura de desktop, o menu fica sempre visível: limpa o estado aberto
-  window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => e.matches && setOpen(false));
 }
