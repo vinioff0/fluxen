@@ -5,9 +5,7 @@
 /* ---- Faixa de prova ---- */
 .proof {
   position: relative;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-2);
+  border-top: 1px solid var(--line-3);
 }
 .proof__inner {
   display: flex;
@@ -15,7 +13,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px 40px;
-  padding-block: 28px;
+  padding-block: 36px;
 }
 .proof__label {
   font-size: 15px;
@@ -36,9 +34,10 @@
   transition: color 0.2s;
 }
 .proof__list strong {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
 .proof__list span {
   font-size: 13px;
@@ -78,17 +77,18 @@
 }
 
 .faq__list {
-  border-top: 1px solid var(--line-2);
+  border-top: 1px solid var(--line-3);
 }
 .faq__item {
-  border-bottom: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-3);
 }
 .faq__item summary {
   position: relative;
   display: block;
   padding: 24px 48px 24px 0;
-  font-size: clamp(17px, 1.4vw, 20px);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.7vw, 25px);
+  font-weight: 600;
   letter-spacing: -0.015em;
   cursor: pointer;
   list-style: none;
@@ -125,4 +125,21 @@
   font-size: 16px;
   line-height: 1.65;
   color: var(--text-lead);
+}
+
+/* Abre e fecha com altura animada onde o navegador permite */
+@supports (interpolate-size: allow-keywords) {
+  .faq__item {
+    interpolate-size: allow-keywords;
+  }
+  .faq__item::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease-out),
+      content-visibility 0.45s allow-discrete;
+  }
+  .faq__item[open]::details-content {
+    height: auto;
+  }
 }

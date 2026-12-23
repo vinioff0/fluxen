@@ -8,7 +8,7 @@
       name="description"
       content="A Fluxen cria sites e sistemas personalizados que simplificam a rotina e organizam processos de pequenos e médios negócios."
     />
-    <meta name="theme-color" content="#08090C" />
+    <meta name="theme-color" content="#070B1D" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
 
@@ -94,39 +94,25 @@
     </header>
 
     <main id="conteudo">
-      <!-- ============ 00 · HERO ============ -->
+      <!-- ============ HERO ============ -->
       <section id="topo" class="hero" aria-label="Apresentação">
-        <!-- Vídeo de fundo: o arquivo só é carregado via JS (ver hero.js); sem JS, com movimento
-             reduzido ou economia de dados, fica a imagem estática (poster) -->
-        <div class="hero__media" aria-hidden="true">
-          <video
-            class="hero__video"
-            data-hero-video
-            muted
-            loop
-            playsinline
-            preload="none"
-            poster="/videos/fluxen-hero-v2-poster.jpg"
-            width="1280"
-            height="720"
-          ></video>
-          <div class="hero__scrim"></div>
-        </div>
+        <!-- Fitas desenhadas em WebGL (src/js/flow-scene.js); sem WebGL o topo continua completo -->
+        <canvas class="hero__canvas" data-flow-canvas aria-hidden="true"></canvas>
 
         <div class="container hero__inner">
           <!-- Entrada do hero só com CSS (.hero-in): o título aparece mesmo antes do JavaScript carregar -->
           <div class="hero__copy">
             <h1 class="hero__title hero-in">
               Sua empresa não precisa funcionar no
-              <span class="strike">improviso<span class="strike__line" aria-hidden="true"></span></span>.
+              <span class="jumble"><span data-jumble>improviso</span>.</span>
             </h1>
             <p class="hero__lead hero-in" style="--in-delay: 120ms">
               Criamos sites e sistemas que simplificam a rotina, organizam processos e ajudam empresas a
               oferecer uma experiência melhor aos seus clientes.
             </p>
             <div class="hero__actions hero-in" style="--in-delay: 220ms">
-              <a class="btn btn--primary btn--lg btn--glow" href="#solucoes">
-                Conheça nossas soluções <span aria-hidden="true">↓</span>
+              <a class="btn btn--primary btn--lg btn--glow" href="#monte">
+                Monte o seu projeto <span aria-hidden="true">↓</span>
               </a>
               <a
                 class="btn btn--ghost btn--lg"
@@ -140,9 +126,9 @@
             </div>
           </div>
 
-          <!-- Animação: fragmentos soltos (improviso) → conexão → painel organizado (processo) -->
-          <div class="hero__visual" aria-hidden="true">
-            <div class="hero__tilt" data-hero-tilt>
+          <!-- Recados soltos (improviso) que viram um painel organizado; o seletor abaixo comanda a cena -->
+          <div class="hero__visual">
+            <div aria-hidden="true">
               <div class="hero__stage-outer" data-hero-stage-outer>
                 <div class="hero__stage" data-hero-stage>
                   <div class="hero-panel" data-panel>
@@ -155,17 +141,6 @@
                     <div class="hero-panel__label" style="top: 204px">PEDIDOS</div>
                     <div class="hero-panel__label" style="top: 346px">TAREFAS</div>
                   </div>
-
-                  <svg class="hero-lines" data-lines viewBox="0 0 560 600" width="560" height="600">
-                    <path d="M138 78 Q209 78 280 290" pathLength="1" style="--i: 0" />
-                    <path d="M420 46 Q350 46 280 290" pathLength="1" style="--i: 1" />
-                    <path d="M415 232 Q347 232 280 290" pathLength="1" style="--i: 2" />
-                    <path d="M135 298 Q207 298 280 290" pathLength="1" style="--i: 3" />
-                    <path d="M375 440 Q327 440 280 290" pathLength="1" style="--i: 4" />
-                    <path d="M130 478 Q205 478 280 290" pathLength="1" style="--i: 5" />
-                    <circle cx="280" cy="290" r="18" class="hero-lines__ring" />
-                    <circle cx="280" cy="290" r="5" class="hero-lines__core" />
-                  </svg>
 
                   <div
                     class="frag"
@@ -269,13 +244,14 @@
                 </div>
               </div>
             </div>
-            <div class="hero__phases">
-              <span data-ph="chaos" class="is-active">Improviso</span>
-              <span class="hero__phases-sep">—</span>
-              <span data-ph="connect">Conexão</span>
-              <span class="hero__phases-sep">—</span>
-              <span data-ph="order">Processo</span>
+            <div class="flow-control">
+              <span aria-hidden="true">Improviso</span>
+              <span class="flow-control__rail">
+                <input type="range" min="0" max="100" value="100" data-flow-range aria-label="Arraste para organizar: do improviso ao fluxo" />
+              </span>
+              <span aria-hidden="true">Fluxo</span>
             </div>
+            <p class="flow-hint" aria-hidden="true">Arraste para organizar</p>
           </div>
         </div>
       </section>
@@ -293,7 +269,7 @@
         </div>
       </section>
 
-      <!-- ============ 01 · DORES ============ -->
+      <!-- ============ DORES ============ -->
       <section id="dores" class="section" aria-labelledby="dores-t">
         <div class="container">
           <div class="section-head">
@@ -309,7 +285,7 @@
           </div>
 
           <div class="pain-grid">
-            <article class="card" data-reveal>
+            <article class="card" data-tilt data-reveal>
               <div class="card__visual card__visual--chat" aria-hidden="true">
                 <div class="bubble bubble--in" style="--d: 0s">Tem horário sexta de manhã?</div>
                 <div class="bubble bubble--out" style="--d: 0.9s">Sexta às 10h, pode ser?</div>
@@ -321,10 +297,13 @@
                   Cada horário vira uma conversa de idas e vindas, e a agenda real fica na cabeça de quem
                   responde.
                 </p>
+                <button class="pain-btn" type="button" aria-pressed="false" data-pain="agenda" data-nome="agendamentos por mensagem">
+                  <span class="pain-btn__box" aria-hidden="true"></span>Acontece aqui<span class="visually-hidden">: agendamentos por mensagem</span>
+                </button>
               </div>
             </article>
 
-            <article class="card" data-reveal data-delay="80">
+            <article class="card" data-tilt data-reveal data-delay="80">
               <div class="card__visual card__visual--channels" aria-hidden="true">
                 <div class="channel" style="--d: 0s; --a: 0s">
                   <span class="ping"></span><span class="channel__name">WhatsApp</span>
@@ -349,10 +328,13 @@
                   Pedidos chegam por todos os lados e cada um segue um caminho diferente até a cozinha ou o
                   estoque.
                 </p>
+                <button class="pain-btn" type="button" aria-pressed="false" data-pain="pedidos" data-nome="pedidos em vários canais">
+                  <span class="pain-btn__box" aria-hidden="true"></span>Acontece aqui<span class="visually-hidden">: pedidos em vários canais</span>
+                </button>
               </div>
             </article>
 
-            <article class="card" data-reveal data-delay="160">
+            <article class="card" data-tilt data-reveal data-delay="160">
               <div class="card__visual card__visual--files" aria-hidden="true">
                 <div class="file-chip float-a" style="left: 10%; top: 18%; --dur: 7s">clientes_novo.xlsx</div>
                 <div class="file-chip float-b" style="right: 8%; top: 30%; --dur: 8s">clientes_FINAL.xlsx</div>
@@ -369,10 +351,13 @@
                   Dados importantes ficam divididos entre conversas, cadernos e várias versões da mesma
                   planilha.
                 </p>
+                <button class="pain-btn" type="button" aria-pressed="false" data-pain="sistema" data-nome="informações espalhadas">
+                  <span class="pain-btn__box" aria-hidden="true"></span>Acontece aqui<span class="visually-hidden">: informações espalhadas</span>
+                </button>
               </div>
             </article>
 
-            <article class="card" data-reveal>
+            <article class="card" data-tilt data-reveal>
               <div class="card__visual card__visual--browser" aria-hidden="true">
                 <div class="mini-browser">
                   <div class="mini-browser__bar">
@@ -393,10 +378,13 @@
                   O atendimento é ótimo pessoalmente, mas quem procura a empresa on-line encontra pouco ou
                   nada.
                 </p>
+                <button class="pain-btn" type="button" aria-pressed="false" data-pain="site" data-nome="presença digital que não representa a empresa">
+                  <span class="pain-btn__box" aria-hidden="true"></span>Acontece aqui<span class="visually-hidden">: presença digital que não representa a empresa</span>
+                </button>
               </div>
             </article>
 
-            <article class="card" data-reveal data-delay="80">
+            <article class="card" data-tilt data-reveal data-delay="80">
               <div class="card__visual card__visual--tasks" aria-hidden="true">
                 <div class="check-row" style="--d: 0s">
                   <span class="check-row__box"><span></span></span>
@@ -420,6 +408,9 @@
                   Confirmações, cópias e conferências manuais ocupam o tempo que a equipe poderia dedicar ao
                   cliente.
                 </p>
+                <button class="pain-btn" type="button" aria-pressed="false" data-pain="sistema" data-nome="tarefas repetitivas">
+                  <span class="pain-btn__box" aria-hidden="true"></span>Acontece aqui<span class="visually-hidden">: tarefas repetitivas</span>
+                </button>
               </div>
             </article>
 
@@ -432,53 +423,48 @@
                 <li>Erros de anotação viram retrabalho e desgaste.</li>
                 <li>Decisões são tomadas sem uma visão clara da operação.</li>
               </ul>
+              <div class="pain-out">
+                <p data-pain-out aria-live="polite">Marque nos cartões o que acontece na sua empresa e veja por onde começar.</p>
+                <a class="btn btn--light btn--lg" href="#monte" data-pain-link hidden>Montar meu projeto <span aria-hidden="true">↓</span></a>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ 02 · TRANSFORMAÇÃO (antes/depois guiado pelo scroll) ============ -->
-      <section id="transformacao" class="transform" aria-labelledby="tr-t" data-transform>
-        <div class="transform__sticky">
+      <!-- ============ TRANSFORMAÇÃO (antes/depois que o visitante arrasta, ver src/js/compare.js) ============ -->
+      <section id="transformacao" class="transform field field--ice" aria-labelledby="tr-t" data-transform>
+        <div>
           <div class="container transform__grid">
             <div>
-              <h2 id="tr-t" class="h2 h2--sm" style="max-width: 14ch">
+              <h2 id="tr-t" class="h2" data-reveal style="max-width: 14ch">
                 Menos improviso. Mais clareza para trabalhar.
               </h2>
               <ol class="transform__steps">
                 <li data-step="0">
-                  <span class="transform__step-key">A</span>
-                  <div>
-                    <div class="transform__step-title">Os canais se encontram</div>
-                    <div class="transform__step-text">
-                      Mensagens, pedidos e solicitações chegam a um só lugar.
-                    </div>
-                  </div>
+                  <button type="button">
+                    <span class="transform__step-title">Os canais se encontram</span>
+                    <span class="transform__step-text">Mensagens, pedidos e solicitações chegam a um só lugar.</span>
+                  </button>
                 </li>
                 <li data-step="1">
-                  <span class="transform__step-key">B</span>
-                  <div>
-                    <div class="transform__step-title">A informação ganha forma</div>
-                    <div class="transform__step-text">
-                      Horários, pedidos e clientes organizados de um jeito que todos entendem.
-                    </div>
-                  </div>
+                  <button type="button">
+                    <span class="transform__step-title">A informação ganha forma</span>
+                    <span class="transform__step-text">Horários, pedidos e clientes organizados de um jeito que todos entendem.</span>
+                  </button>
                 </li>
                 <li data-step="2">
-                  <span class="transform__step-key">C</span>
-                  <div>
-                    <div class="transform__step-title">A rotina fica leve</div>
-                    <div class="transform__step-text">
-                      O que é repetitivo pode ser simplificado, e a equipe foca no que importa.
-                    </div>
-                  </div>
+                  <button type="button">
+                    <span class="transform__step-title">A rotina fica leve</span>
+                    <span class="transform__step-text">O que é repetitivo pode ser simplificado, e a equipe foca no que importa.</span>
+                  </button>
                 </li>
               </ol>
             </div>
 
-            <div class="compare" aria-hidden="true">
+            <div class="compare is-ink">
               <!-- Depois -->
-              <div class="compare__after">
+              <div class="compare__after" aria-hidden="true">
                 <div class="dash-side">
                   <span class="dash-side__title">PAINEL</span>
                   <span>Início</span>
@@ -520,7 +506,7 @@
               </div>
 
               <!-- Antes -->
-              <div class="compare__before" data-before>
+              <div class="compare__before" aria-hidden="true">
                 <div class="compare__dots"></div>
                 <div class="chaos chaos--bubble-in" style="left: 5%; top: 8%; max-width: 44%">
                   Confirma meu horário de amanhã?
@@ -543,14 +529,18 @@
                 </div>
               </div>
 
-              <div class="compare__divider" data-divider><span>↔</span></div>
-              <span class="compare__label">ANTES / DEPOIS</span>
+              <div class="compare__divider" aria-hidden="true">
+                <span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg></span>
+              </div>
+              <span class="compare__label compare__label--after" aria-hidden="true">Depois</span>
+              <span class="compare__label compare__label--before" aria-hidden="true">Antes</span>
+              <input class="compare__range" type="range" min="0" max="100" value="50" data-compare-range aria-label="Arraste para comparar antes e depois" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============ 03 · SOLUÇÕES ============ -->
+      <!-- ============ SOLUÇÕES ============ -->
       <section id="solucoes" class="section" aria-labelledby="sol-t">
         <div class="container">
           <div class="section-head section-head--tight">
@@ -563,7 +553,7 @@
           </div>
 
           <div class="solution-grid">
-            <article class="solution" data-reveal>
+            <article class="solution" data-tilt data-reveal>
               <div class="solution__visual solution__visual--site" aria-hidden="true">
                 <div class="site-mock">
                   <div class="site-mock__bar"><span></span><span></span><span class="site-mock__url"></span></div>
@@ -585,14 +575,14 @@
                   Sites que apresentam a empresa com clareza e ajudam clientes a encontrar informações e entrar
                   em contato.
                 </p>
-                <p class="solution__price">A partir de <strong>R$ 450</strong></p>
+                <p class="solution__price">A partir de <strong>R$ 590</strong></p>
                 <a class="link-arrow" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" data-wa="sites" target="_blank" rel="noopener">
                   Conversar sobre sites <span aria-hidden="true">→</span>
                 </a>
               </div>
             </article>
 
-            <article class="solution" data-reveal data-delay="80">
+            <article class="solution" data-tilt data-reveal data-delay="80">
               <div class="solution__visual" aria-hidden="true">
                 <div class="slots-mock">
                   <div class="slots-mock__head"><span>Quinta-feira</span><em>horários livres</em></div>
@@ -614,7 +604,7 @@
               </div>
             </article>
 
-            <article class="solution" data-reveal>
+            <article class="solution" data-tilt data-reveal>
               <div class="solution__visual solution__visual--menu" aria-hidden="true">
                 <div class="menu-mock">
                   <span class="menu-mock__title">CARDÁPIO</span>
@@ -647,7 +637,7 @@
               </div>
             </article>
 
-            <article class="solution" data-reveal data-delay="80">
+            <article class="solution" data-tilt data-reveal data-delay="80">
               <div class="solution__visual" aria-hidden="true">
                 <div class="bento-mock">
                   <span class="span-2 has-label">clientes</span>
@@ -672,6 +662,71 @@
         </div>
       </section>
 
+      <!-- ============ MONTE O SEU PROJETO (preços e mensagem em src/js/project-builder.js) ============ -->
+      <section id="monte" class="field field--blue builder" aria-labelledby="mt-t" data-builder>
+        <div class="container">
+          <div class="section-head">
+            <h2 id="mt-t" class="h2" data-reveal style="max-width: 12ch">Monte o seu projeto.</h2>
+            <p class="lead" data-reveal data-delay="80">
+              Escolha o que faz sentido para a sua empresa. Você vê o valor inicial na hora e a conversa já
+              começa com tudo escrito.
+            </p>
+          </div>
+          <div class="builder__grid">
+            <fieldset class="builder__items">
+              <legend class="visually-hidden">O que você precisa</legend>
+                <label class="b-item">
+                  <input type="checkbox" data-item="site" />
+                  <span class="b-item__box" aria-hidden="true"></span>
+                  <span class="b-item__text"><strong>Site profissional</strong><span>Sua empresa bem apresentada e fácil de encontrar</span></span>
+                  <span class="b-item__price"><small>a partir de</small> R$ 590</span>
+                </label>
+                <label class="b-item">
+                  <input type="checkbox" data-item="agenda" />
+                  <span class="b-item__box" aria-hidden="true"></span>
+                  <span class="b-item__text"><strong>Agendamento online</strong><span>O cliente escolhe o horário sozinho</span></span>
+                  <span class="b-item__price"><small>a partir de</small> R$ 119/mês</span>
+                </label>
+                <label class="b-item">
+                  <input type="checkbox" data-item="cardapio" />
+                  <span class="b-item__box" aria-hidden="true"></span>
+                  <span class="b-item__text"><strong>Cardápio digital</strong><span>Cardápio no celular, sempre atualizado</span></span>
+                  <span class="b-item__price"><small>a partir de</small> R$ 89/mês</span>
+                </label>
+                <label class="b-item">
+                  <input type="checkbox" data-item="pedidos" />
+                  <span class="b-item__box" aria-hidden="true"></span>
+                  <span class="b-item__text"><strong>Pedidos com painel</strong><span>Cardápio digital com painel de pedidos</span></span>
+                  <span class="b-item__price"><small>a partir de</small> R$ 150/mês</span>
+                </label>
+                <label class="b-item">
+                  <input type="checkbox" data-item="sistema" />
+                  <span class="b-item__box" aria-hidden="true"></span>
+                  <span class="b-item__text"><strong>Sistema personalizado</strong><span>Feito para o processo da sua empresa</span></span>
+                  <span class="b-item__price">Sob orçamento</span>
+                </label>
+            </fieldset>
+            <div class="ticket">
+              <h3 class="ticket__title">Seu projeto</h3>
+              <label class="ticket__field">
+                <span>Qual é o seu negócio?</span>
+                <input type="text" maxlength="60" placeholder="Ex.: barbearia, clínica, loja" autocomplete="off" data-b-segment />
+              </label>
+              <div class="ticket__sum" aria-live="polite">
+                <p class="ticket__empty" data-b-empty>Marque uma opção para ver o valor inicial.</p>
+                <p data-b-once hidden><span>Projeto, a partir de</span><strong data-b-once-value>R$ 0</strong></p>
+                <p data-b-month hidden><span>Por mês, a partir de</span><strong data-b-month-value>R$ 0</strong></p>
+                <p data-b-custom hidden><span>Sistema personalizado</span><strong class="is-small">sob orçamento</strong></p>
+              </div>
+              <a class="btn btn--primary btn--xl" href="https://wa.me/%VITE_WHATSAPP_NUMBER%" target="_blank" rel="noopener" data-b-send>
+                <span data-b-send-label>Conversar pelo WhatsApp</span> <span aria-hidden="true">→</span>
+              </a>
+              <p class="ticket__note">O valor final é combinado na primeira conversa, sem compromisso.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ PROJETOS EM DESTAQUE (portfólio real) ============
            Captura da tela inicial de cada site (public/images/projetos/*.webp, 1440×900 reduzida
            para 1200px). Mais leve que carregar o site inteiro; o clique abre o site de verdade.
@@ -688,8 +743,10 @@
             </p>
           </div>
 
-          <ul class="project-grid">
-            <li class="project" data-reveal>
+          </div>
+          <div class="deck" data-deck>
+          <ul class="deck__track" data-deck-track>
+            <li class="project">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>autocenterpalhoca.vercel.app</em></span>
                 <span class="project__shot">
@@ -715,7 +772,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal data-delay="80">
+            <li class="project">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>geraautopecas.vercel.app</em></span>
                 <span class="project__shot">
@@ -741,7 +798,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal>
+            <li class="project">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>odontologiaafetiva.vercel.app</em></span>
                 <span class="project__shot">
@@ -767,7 +824,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal data-delay="80">
+            <li class="project">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>divinapelecombr.vercel.app</em></span>
                 <span class="project__shot">
@@ -793,13 +850,18 @@
               </div>
             </li>
           </ul>
-        </div>
+            <div class="container deck__nav">
+              <button type="button" data-deck-prev aria-label="Projeto anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+              <span data-deck-count aria-live="polite">1 de 4</span>
+              <button type="button" data-deck-next aria-label="Próximo projeto"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+            </div>
+          </div>
       </section>
 
       <!-- ============ SISTEMA DE AGENDAMENTO (produto Fluxen, empresas de exemplo) ============
-           Mesmo esquema do portfólio: prévia ao vivo em iframe isolado, reduzida para caber no card.
+           Captura da tela inicial de cada exemplo.
            Clicar na prévia ou no botão abre o sistema em tela inteira, em nova guia. -->
-      <section id="agendamento" class="section" aria-labelledby="agd-t">
+      <section id="agendamento" class="field field--ice" aria-labelledby="agd-t">
         <div class="container">
           <div class="section-head">
             <h2 id="agd-t" class="h2 section-head__title" data-reveal style="max-width: 16ch">
@@ -814,7 +876,7 @@
 
 
           <ul class="project-grid project-grid--3">
-            <li class="project" data-reveal>
+            <li class="project" data-tilt data-reveal>
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
                 <span class="project__shot">
@@ -840,7 +902,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal data-delay="80">
+            <li class="project" data-tilt data-reveal data-delay="80">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
                 <span class="project__shot">
@@ -866,7 +928,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal data-delay="160">
+            <li class="project" data-tilt data-reveal data-delay="160">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>fluxen-agendamento.vercel.app</em></span>
                 <span class="project__shot">
@@ -919,7 +981,7 @@
           </div>
 
           <ul class="project-grid project-grid--3">
-            <li class="project" data-reveal>
+            <li class="project" data-tilt data-reveal>
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>fluxen-cardapio-e-sistema-de-pedido.vercel.app</em></span>
                 <span class="project__shot">
@@ -945,7 +1007,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal data-delay="80">
+            <li class="project" data-tilt data-reveal data-delay="80">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>fluxen-cardapio-e-sistema-de-pedido.vercel.app</em></span>
                 <span class="project__shot">
@@ -971,7 +1033,7 @@
               </div>
             </li>
 
-            <li class="project" data-reveal data-delay="160">
+            <li class="project" data-tilt data-reveal data-delay="160">
               <div class="project__media">
                 <span class="project__bar"><span></span><span></span><span></span><em>fluxen-cardapio-e-sistema-de-pedido.vercel.app</em></span>
                 <span class="project__shot">
@@ -1000,31 +1062,27 @@
         </div>
       </section>
 
-      <!-- ============ 04 · PROCESSO ============ -->
-      <section id="processo" class="section" aria-labelledby="proc-t" data-process>
+      <!-- ============ PROCESSO ============ -->
+      <section id="processo" class="field field--blue" aria-labelledby="proc-t" data-process>
         <div class="container">
           <h2 id="proc-t" class="h2 h2--spaced" data-reveal data-delay="80" style="max-width: 16ch">
             Um processo simples, do problema à solução em uso.
           </h2>
           <div class="process">
-            <div class="process__track" aria-hidden="true"></div>
             <div class="process__line" data-procline aria-hidden="true"></div>
             <ol class="process__steps">
-              <li data-reveal>
-                <span class="process__dot" data-procdot="0" aria-hidden="true"></span>
-                <div class="process__num">01</div>
+              <li data-procstep>
+                <div class="process__num" aria-hidden="true">1</div>
                 <h3>Entendemos o negócio</h3>
                 <p>Identificamos a necessidade e o processo que pode melhorar.</p>
               </li>
-              <li data-reveal data-delay="100">
-                <span class="process__dot" data-procdot="1" aria-hidden="true"></span>
-                <div class="process__num">02</div>
+              <li data-procstep>
+                <div class="process__num" aria-hidden="true">2</div>
                 <h3>Desenvolvemos a solução</h3>
                 <p>Criamos uma experiência adequada à operação da empresa.</p>
               </li>
-              <li data-reveal data-delay="200">
-                <span class="process__dot" data-procdot="2" aria-hidden="true"></span>
-                <div class="process__num">03</div>
+              <li data-procstep>
+                <div class="process__num" aria-hidden="true">3</div>
                 <h3>Implementamos e ajustamos</h3>
                 <p>Colocamos a solução em uso e refinamos conforme necessário.</p>
               </li>
@@ -1033,7 +1091,7 @@
         </div>
       </section>
 
-      <!-- ============ 05 · DEMONSTRAÇÕES ============ -->
+      <!-- ============ DEMONSTRAÇÕES ============ -->
       <section id="demos" class="section" aria-labelledby="demo-t">
         <div class="container">
           <div class="section-head">
@@ -1180,7 +1238,7 @@
       </section>
 
       <!-- ============ PERGUNTAS FREQUENTES (respostas confirmadas pela Fluxen) ============ -->
-      <section id="duvidas" class="section faq" aria-labelledby="faq-t">
+      <section id="duvidas" class="field field--ice faq" aria-labelledby="faq-t">
         <div class="container faq__grid">
           <div class="faq__head">
             <h2 id="faq-t" class="h2" data-reveal style="max-width: 12ch">Antes de começar</h2>
@@ -1192,7 +1250,7 @@
             <details class="faq__item" open>
               <summary>Quanto custa um projeto?</summary>
               <p data-faq-preco>
-                Sites profissionais começam a partir de R$ 450. Os sistemas são por mensalidade: cardápio digital a
+                Sites profissionais começam a partir de R$ 590. Os sistemas são por mensalidade: cardápio digital a
                 partir de R$ 89, agendamento online a partir de R$ 119 e sistema de pedidos com painel a partir de
                 R$ 150 por mês. O valor final depende do que a sua empresa precisa: na primeira conversa a gente
                 entende o projeto e passa o orçamento, sem compromisso.
@@ -1245,9 +1303,11 @@
         </div>
       </section>
 
-      <!-- ============ 06 · CONTATO ============ -->
+      <!-- ============ CONTATO ============ -->
       <section id="contato" class="cta" aria-labelledby="cta-t">
-        <div class="cta__glow" aria-hidden="true"></div>
+        <div class="cta__media" aria-hidden="true">
+          <video data-ambient-video muted loop playsinline preload="none" poster="/videos/fluxen-hero-v2-poster.jpg" width="1280" height="720"></video>
+        </div>
         <div class="container cta__inner">
           <h2 id="cta-t" class="cta__title" data-reveal data-delay="80">
             Qual parte da rotina da sua empresa poderia ser mais simples?

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Layout — contêiner, seções e cabeçalhos de seção
+   Layout: contêiner, seções, campos de cor e cabeçalhos de seção
    ========================================================================== */
 .container {
   width: 100%;
@@ -8,47 +8,41 @@
   padding-inline: var(--gutter);
 }
 
-.section {
+.section,
+.field {
+  position: relative;
   padding-block: var(--section-y);
-  border-top: 1px solid var(--line);
+}
+
+/* Campo de cor: a seção inteira muda de cor, com cantos largos sobre o fundo da página */
+.field {
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius-field);
 }
 
 .section-head {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 32px;
+  gap: 24px 48px;
   align-items: end;
 }
-.section-head--tight {
-  margin-top: 0;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--link);
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
 }
 
 .h2 {
-  margin-top: 0;
-  font-size: clamp(34px, 4.6vw, 64px);
-  line-height: 1.02;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.4vw, 80px);
+  line-height: 1;
   letter-spacing: -0.035em;
-  font-weight: 600;
+  font-weight: 650;
   text-wrap: balance;
-}
-.section-head--tight .h2 {
-  margin-top: 0;
-}
-.h2--sm {
-  margin-top: 0;
-  font-size: clamp(30px, 4.2vw, 58px);
 }
 
 .lead {
-  max-width: 30em;
+  max-width: 32em;
   font-size: 18px;
   line-height: 1.6;
   color: var(--text-lead);

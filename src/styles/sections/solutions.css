@@ -1,57 +1,49 @@
 /* ==========================================================================
-   03 · Soluções
+   Soluções: quatro frentes em mosaico assimétrico
    ========================================================================== */
 .solution-grid {
-  margin-top: clamp(48px, 7vw, 80px);
+  margin-top: clamp(48px, 7vw, 88px);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
   gap: 16px;
 }
-
 .solution {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: var(--radius-lg);
-  transition:
-    border-color 0.3s,
-    transform 0.4s var(--ease-out);
 }
-.solution:hover {
-  border-color: var(--accent-line);
-  transform: translateY(-4px);
-}
-
 .solution__visual {
   position: relative;
-  height: 240px;
+  height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 28px;
-  background: radial-gradient(80% 100% at 50% 100%, rgba(29, 99, 238, 0.16), transparent 70%);
+  background: var(--surface-3);
 }
 .solution__visual--site {
   display: block;
-  padding: 32px 40px 0;
+  padding: 36px clamp(24px, 4vw, 56px) 0;
+  background: var(--accent);
 }
 .solution__visual--menu {
   gap: 14px;
 }
-
 .solution__body {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 28px 32px 32px;
+  padding: 28px clamp(22px, 2.4vw, 36px) 32px;
 }
 .solution__body h3 {
-  font-size: 24px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.08;
+  font-weight: 650;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .solution__body p {
   max-width: 34em;
@@ -62,6 +54,19 @@
 .solution__body .link-arrow {
   margin-top: auto;
   padding-top: 12px;
+}
+@media (min-width: 900px) {
+  .solution-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .solution:nth-child(1),
+  .solution:nth-child(4) {
+    grid-column: span 7;
+  }
+  .solution:nth-child(2),
+  .solution:nth-child(3) {
+    grid-column: span 5;
+  }
 }
 /* Preço de entrada (só nos sites; valor confirmado pela Fluxen) */
 .solution__body .solution__price {

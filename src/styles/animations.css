@@ -1,14 +1,6 @@
 /* ==========================================================================
    Animações — keyframes compartilhados, revelação no scroll e movimento reduzido
    ========================================================================== */
-@keyframes fxStrike {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 @keyframes fxMsg {
   0% {
     opacity: 0;

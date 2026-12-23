@@ -23,13 +23,21 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  accent-color: var(--accent);
 }
 
 img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 h1,
@@ -57,7 +65,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid #5b9bff;
+  outline: 2px solid #7fb0ff;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -84,4 +92,11 @@ a:hover {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.field--ice :focus-visible {
+  outline-color: #1746e6;
+}
+.field--blue :focus-visible {
+  outline-color: #fff;
 }

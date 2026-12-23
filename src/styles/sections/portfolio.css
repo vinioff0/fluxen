@@ -19,26 +19,18 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: var(--radius-lg);
-  transition:
-    border-color 0.3s,
-    transform 0.4s var(--ease-out);
-}
-.project:hover {
-  border-color: var(--accent-line);
-  transform: translateY(-4px);
 }
 
 /* ---- Prévia em moldura de navegador ---- */
 .project__media {
   position: relative;
   display: block;
-  margin: 12px 12px 0;
+  margin: 10px 10px 0;
   overflow: hidden;
   border: 1px solid var(--line-2);
   border-bottom: 0;
-  border-radius: 14px 14px 0 0;
+  border-radius: 24px 24px 0 0;
   background: var(--surface-3);
 }
 .project__bar {
@@ -53,7 +45,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--line-3);
 }
 .project__bar em {
   flex: 1;
@@ -107,8 +99,10 @@
   border-top: 1px solid var(--line);
 }
 .project__name {
-  font-size: 20px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 650;
   letter-spacing: -0.02em;
 }
 .project__segment {
@@ -187,5 +181,119 @@
   .project__link {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ---- Vitrine em profundidade (src/js/deck.js) ---- */
+#projetos {
+  overflow: hidden;
+}
+.deck {
+  margin-top: clamp(32px, 5vw, 64px);
+}
+.deck__track {
+  --w: min(82vw, 820px);
+  position: relative;
+  margin: 0;
+  padding: 24px calc((100% - var(--w)) / 2) 40px;
+  list-style: none;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.deck__track::-webkit-scrollbar {
+  display: none;
+}
+.deck__track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+.deck__track .project {
+  flex: 0 0 var(--w);
+  scroll-snap-align: center;
+  background: var(--surface-3);
+}
+.deck__track .project::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(7, 11, 29, 0.6);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.deck__track .project.is-front::after,
+html:not(.js) .deck__track .project::after {
+  opacity: 0;
+}
+.deck__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.deck__nav button {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-3);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    opacity 0.25s,
+    transform 0.25s var(--ease-out);
+}
+.deck__nav button:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.deck__nav button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.deck__nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.deck__nav svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html:not(.js) .deck__nav {
+  display: none;
+}
+
+/* No celular os três exemplos ficam numa fileira para deslizar (página bem mais curta) */
+@media (max-width: 699px) {
+  .project-grid--3 {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .project-grid--3::-webkit-scrollbar {
+    display: none;
+  }
+  .project-grid--3 .project {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 }

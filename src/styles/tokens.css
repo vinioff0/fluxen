@@ -1,54 +1,87 @@
 /* ==========================================================================
-   Design tokens — cores, tipografia, espaçamento e movimento da marca Fluxen.
-   Altere aqui para ajustar o site inteiro.
+   Design tokens da Fluxen: cores, tipografia, espaçamento e movimento.
+   Três "campos" de cor se alternam na página:
+     tinta (padrão, azul quase noite) · gelo (.field--ice) · azul da marca (.field--blue)
    ========================================================================== */
-:root {
-  /* Superfícies */
-  --bg: #08090c;
-  --surface: #0e1015;
-  --surface-2: #0c0e13;
-  --surface-3: #11141a;
-  --surface-4: #141821;
-  --surface-5: #1a1d24;
+:root,
+.is-ink {
+  --bg: #070b1d;
+  --surface: #0d1430;
+  --surface-2: #0a1027;
+  --surface-3: #111a3c;
+  --surface-4: #15204a;
+  --surface-5: #1c2856;
 
-  /* Texto */
-  --text: #edeef2;
-  --text-soft: #c9cdd5;
-  --text-muted: #9ba1ae;
-  --text-lead: #a6acb8;
-  --text-dim: #7d8391;
-  --text-faint: #4a505c;
+  --text: #eef2ff;
+  --text-soft: #cbd5f4;
+  --text-muted: #a3b0d8;
+  --text-lead: #b0bce0;
+  --text-dim: #8593c0;
+  --text-faint: #5b6898;
 
-  /* Marca */
-  --accent: #1d63ee;
-  --accent-hi: #2f7bff;
-  --link: #7fb0ff;
-  --link-hi: #b7d2ff;
-  --accent-soft: rgba(47, 123, 255, 0.16);
-  --accent-line: rgba(47, 123, 255, 0.45);
+  --accent: #1f5bff;
+  --accent-hi: #3d7bff;
+  --link: #8db4ff;
+  --link-hi: #c5d9ff;
+  --accent-soft: rgba(61, 123, 255, 0.2);
+  --accent-line: rgba(90, 145, 255, 0.55);
   --amber-text: #ffd9a0;
-  --amber-soft: rgba(255, 170, 60, 0.14);
+  --amber-soft: rgba(255, 176, 74, 0.16);
 
-  /* Linhas e bordas */
-  --line: rgba(255, 255, 255, 0.06);
-  --line-2: rgba(255, 255, 255, 0.08);
-  --line-3: rgba(255, 255, 255, 0.16);
+  --line: rgba(160, 185, 255, 0.1);
+  --line-2: rgba(160, 185, 255, 0.15);
+  --line-3: rgba(160, 185, 255, 0.28);
+}
 
-  /* Tipografia */
+:root {
+  --font-display: 'Anybody Variable', 'Geist Variable', system-ui, sans-serif;
   --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
-  /* Layout */
-  --container: 1240px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --header-h: 68px;
-  --section-y: clamp(96px, 14vh, 160px);
-  --radius-sm: 10px;
-  --radius: 20px;
-  --radius-lg: 24px;
+  --container: 1320px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --header-h: 88px;
+  --section-y: clamp(88px, 15vh, 176px);
+  --radius-sm: 12px;
+  --radius: 24px;
+  --radius-lg: 32px;
+  --radius-field: clamp(32px, 5vw, 72px);
   --radius-pill: 999px;
 
-  /* Movimento */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.field--ice {
+  --bg: #e3eafc;
+  --surface: #f6f8ff;
+  --surface-2: #d8e2fb;
+  --surface-3: #ffffff;
+  --text: #0a1233;
+  --text-soft: #26315c;
+  --text-muted: #465280;
+  --text-lead: #36426f;
+  --text-dim: #56628f;
+  --accent: #1746e6;
+  --accent-hi: #1f5bff;
+  --link: #1746e6;
+  --link-hi: #0b2fb0;
+  --accent-line: rgba(23, 70, 230, 0.5);
+  --line: rgba(10, 18, 51, 0.1);
+  --line-2: rgba(10, 18, 51, 0.14);
+  --line-3: rgba(10, 18, 51, 0.26);
+}
+
+.field--blue {
+  --bg: #1746e6;
+  --text: #ffffff;
+  --text-soft: #eaf0ff;
+  --text-muted: #dbe5ff;
+  --text-lead: #e2eaff;
+  --text-dim: #d3dfff;
+  --link: #ffffff;
+  --link-hi: #ffffff;
+  --line: rgba(255, 255, 255, 0.2);
+  --line-2: rgba(255, 255, 255, 0.26);
+  --line-3: rgba(255, 255, 255, 0.45);
 }

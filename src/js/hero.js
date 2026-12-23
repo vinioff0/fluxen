@@ -1,10 +1,10 @@
 import { prefersReducedMotion } from './config.js';
+import { createFlowScene } from './flow-scene.js';
 
 /**
  * Posição de cada fragmento no palco de 560×600:
- *  c = [x, y, rotação, largura, altura] na fase "improviso"
- *  y = posição vertical na fase "processo" (lista organizada)
- *  i = ordem de chegada na lista
+ *  c = [x, y, rotação, largura, altura] no improviso
+ *  y = posição vertical no painel organizado · i = ordem de chegada
  */
 const FRAGMENTS = [
   { c: [20, 40, -6, 236, 76], y: 152, i: 0 },
@@ -16,138 +16,201 @@ const FRAGMENTS = [
 ];
 const STAGE_W = 560;
 const STAGE_H = 600;
-const CENTER = { x: 280, y: 290 };
-const SEQUENCE = [
-  ['chaos', 2200],
-  ['connect', 1700],
-  ['order', 4600],
+
+// Bagunça de cada letra de "improviso": [x em, y em, rotação, largura da letra (eixo wdth)]
+const LETTERS = [
+  [0.02, -0.1, -14, 70],
+  [-0.03, 0.09, 8, 132],
+  [0.02, -0.05, -9, 64],
+  [0.0, 0.12, 17, 120],
+  [-0.02, -0.12, -6, 78],
+  [0.03, 0.07, 12, 60],
+  [0.0, -0.08, -18, 140],
+  [-0.02, 0.1, 10, 72],
+  [0.02, -0.06, -11, 118],
 ];
 
-// BASE_URL respeita o "base" do vite.config.js (caminho relativo → funciona em subpastas)
-// v2: vídeo próprio da Fluxen (fios de luz embaraçados que viram um fluxo), gerado no Higgsfield.
-// Nome novo para o cache de 7 dias da Vercel não servir o vídeo antigo.
-const HERO_VIDEO = `${import.meta.env.BASE_URL}videos/fluxen-hero-v2.mp4`;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const smooth = (v) => v * v * (3 - 2 * v);
+const mix = (a, b, k) => a + (b - a) * k;
 
-/**
- * Vídeo de fundo do hero. Só baixa o arquivo quando faz sentido:
- * nada de vídeo com movimento reduzido ou economia de dados (fica o poster estático).
- * Se o autoplay for bloqueado ou o arquivo falhar, o poster continua visível.
- */
-function initHeroVideo(hero) {
-  const video = hero.querySelector('[data-hero-video]');
-  if (!video) return;
-  const saveData = navigator.connection?.saveData === true;
-  if (prefersReducedMotion() || saveData) return;
-
-  const source = document.createElement('source');
-  source.src = HERO_VIDEO;
-  source.type = 'video/mp4';
-  source.addEventListener('error', () => video.removeAttribute('autoplay'));
-  video.append(source);
-  video.muted = true; // necessário para autoplay em iOS/Chrome
-  video.autoplay = true;
-  video.preload = 'auto';
-
-  const play = () => video.play().catch(() => {}); // bloqueado → poster permanece
-  // Pausa fora da tela ou com a aba oculta, para poupar bateria e processamento
-  let visible = true;
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    visible && !document.hidden ? play() : video.pause();
-  }).observe(hero);
-  document.addEventListener('visibilitychange', () => (document.hidden || !visible ? video.pause() : play()));
-
-  video.load();
-  play();
+/** Divide a palavra em letras animáveis, mantendo a palavra inteira para leitores de tela. */
+function splitWord(el) {
+  if (!el) return [];
+  const word = el.textContent;
+  const sr = document.createElement('span');
+  sr.className = 'visually-hidden';
+  sr.textContent = word;
+  const vis = document.createElement('span');
+  vis.setAttribute('aria-hidden', 'true');
+  const letters = [...word].map((ch) => {
+    const s = document.createElement('span');
+    s.className = 'jumble__l';
+    s.textContent = ch;
+    vis.append(s);
+    return s;
+  });
+  el.replaceChildren(sr, vis);
+  return letters;
 }
 
+/**
+ * Topo interativo: um único valor (0 = improviso, 1 = fluxo) comanda as fitas,
+ * os recados que viram painel e as letras do título. O visitante controla pelo seletor.
+ */
 export function initHero() {
   const hero = document.getElementById('topo');
-  if (hero) initHeroVideo(hero);
   const outer = hero?.querySelector('[data-hero-stage-outer]');
   const stage = hero?.querySelector('[data-hero-stage]');
-  if (!hero || !outer || !stage) return;
+  const range = hero?.querySelector('[data-flow-range]');
+  if (!hero || !outer || !stage || !range) return;
 
-  const frags = [...stage.querySelectorAll('[data-frag]')];
-  const paths = [...stage.querySelectorAll('[data-lines] path')];
-  const lines = stage.querySelector('[data-lines]');
+  const reduce = prefersReducedMotion();
+  const canvas = hero.querySelector('[data-flow-canvas]');
+  const scene = canvas ? createFlowScene(canvas) : null;
+  const letters = splitWord(hero.querySelector('[data-jumble]'));
+  const frags = [...stage.querySelectorAll('[data-frag]')].map((el) => ({
+    el,
+    raw: el.querySelector('.frag__raw'),
+    clean: el.querySelector('.frag__clean'),
+    ...FRAGMENTS[Number(el.dataset.frag)],
+  }));
   const panel = stage.querySelector('[data-panel]');
-  const labels = [...hero.querySelectorAll('[data-ph]')];
 
-  // Escala o palco de tamanho fixo para caber na coluna
+  let order = reduce ? 1 : 0;
+  let goal = order;
+  let touched = false; // vira true quando o visitante assume o controle
+  const ptr = { x: -9999, y: -9999, tx: 0, ty: 0, s: 0, ts: 0, nx: 0, ny: 0 };
+
+  const render = (time) => {
+    const o = order;
+    frags.forEach((f) => {
+      const k = smooth(clamp01(o * 1.75 - f.i * 0.14));
+      const [x, y, r, w, h] = f.c;
+      const loose = 1 - k;
+      const depth = 8 + f.i * 5;
+      const fx = Math.sin(time * 0.7 + f.i * 1.9) * 7 * loose + ptr.nx * depth * loose;
+      const fy = Math.cos(time * 0.6 + f.i * 1.3) * 8 * loose + ptr.ny * depth * loose;
+      f.el.style.transform = `translate(${mix(x, 64, k) + fx}px, ${mix(y, f.y, k) + fy}px) rotate(${r * loose}deg)`;
+      f.el.style.width = `${mix(w, 432, k)}px`;
+      f.el.style.height = `${mix(h, 50, k)}px`;
+      f.raw.style.opacity = clamp01(1 - (k - 0.35) * 4);
+      f.clean.style.opacity = clamp01((k - 0.55) * 3);
+    });
+    const p = smooth(clamp01((o - 0.35) / 0.5));
+    panel.style.opacity = p;
+    panel.style.transform = `scale(${0.94 + 0.06 * p})`;
+    letters.forEach((el, i) => {
+      const [lx, ly, r, wd] = LETTERS[i % LETTERS.length];
+      const k = 1 - smooth(clamp01(o * 1.5 - i * 0.055));
+      el.style.transform = `translate(${lx * k}em, ${ly * k}em) rotate(${r * k}deg)`;
+      el.style.fontVariationSettings = `'wdth' ${mix(100, wd, k)}`;
+    });
+    hero.style.setProperty('--order', o.toFixed(3));
+    scene?.draw(time, o, ptr.x, ptr.y, ptr.s);
+  };
+
+  // O palco tem tamanho fixo e é reduzido para caber na coluna
   const fit = () => {
     const scale = Math.min(1, outer.clientWidth / STAGE_W);
     stage.style.transform = `scale(${scale})`;
     outer.style.height = `${STAGE_H * scale}px`;
+    const hr = hero.getBoundingClientRect();
+    const sr = outer.getBoundingClientRect();
+    scene?.resize(hr.width, hr.height, { cy: sr.top - hr.top + sr.height / 2, h: sr.height }, hr.width >= 1000);
+    render(performance.now() / 1000);
   };
   fit();
   window.addEventListener('resize', fit, { passive: true });
+  document.fonts?.ready.then(fit);
 
-  const applyPhase = (phase) => {
-    const ordered = phase === 'order';
-    const connected = phase === 'connect';
+  const syncRange = () => {
+    range.value = String(Math.round(order * 100));
+    range.style.setProperty('--v', order);
+    range.setAttribute('aria-valuetext', order < 0.34 ? 'Improviso' : order < 0.8 ? 'Conectando' : 'Fluxo');
+  };
+  syncRange();
+  const take = () => {
+    touched = true;
+    hero.classList.add('is-touched');
+  };
+  range.addEventListener('pointerdown', take);
+  range.addEventListener('input', () => {
+    take();
+    goal = Number(range.value) / 100;
+    range.style.setProperty('--v', goal);
+    if (reduce) {
+      order = goal;
+      syncRange();
+      render(performance.now() / 1000);
+    }
+  });
+  if (reduce) return;
 
-    frags.forEach((el) => {
-      const f = FRAGMENTS[Number(el.dataset.frag)];
-      const [x, y, r, w, h] = f.c;
-      let t;
-      if (ordered) t = `translate(64px, ${f.y}px) rotate(0deg)`;
-      else if (connected) {
-        const k = 0.14; // puxa levemente em direção ao centro
-        t = `translate(${x + (CENTER.x - x - w / 2) * k}px, ${y + (CENTER.y - y - h / 2) * k}px) rotate(${r * 0.4}deg)`;
-      } else t = `translate(${x}px, ${y}px) rotate(${r}deg)`;
-
-      el.style.transitionDelay = `${ordered ? f.i * 70 : (5 - f.i) * 40}ms`;
-      el.style.transform = t;
-      el.style.width = `${ordered ? 432 : w}px`;
-      el.style.height = `${ordered ? 50 : h}px`;
-      el.querySelector('.frag__raw').style.opacity = ordered ? 0 : 1;
-      el.querySelector('.frag__clean').style.opacity = ordered ? 1 : 0;
-    });
-
-    paths.forEach((p) => (p.style.strokeDashoffset = connected ? 0 : 1));
-    lines.style.opacity = ordered ? 0 : 1;
-    panel.style.opacity = ordered ? 1 : 0;
-    panel.style.transform = ordered ? 'scale(1)' : 'scale(.96)';
-    labels.forEach((l) => l.classList.toggle('is-active', l.dataset.ph === phase));
+  // Até o visitante mexer, o topo conta a história sozinho: bagunça → organiza → segura → recomeça
+  const auto = (s) => {
+    const t = s % 11;
+    if (t < 1.6) return 0;
+    if (t < 4.6) return smooth((t - 1.6) / 3);
+    if (t < 9.6) return 1;
+    return 1 - smooth((t - 9.6) / 1.4);
   };
 
-  if (prefersReducedMotion()) {
-    applyPhase('order');
-    return;
-  }
+  let raf = 0;
+  let last = 0;
+  let clock = 0;
+  let frames = 0;
+  let slow = 0;
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    clock += dt;
+    // Mede os primeiros quadros; se o aparelho não acompanha, alivia as fitas uma única vez
+    if (frames < 90 && ++frames > 20 && dt > 0.028) slow++;
+    if (frames === 90 && slow > 35) {
+      frames++;
+      scene?.lighten();
+      fit();
+    }
+    if (!touched) goal = auto(clock);
+    order += (goal - order) * (1 - Math.exp(-dt * (touched ? 9 : 14)));
+    if (Math.abs(goal - order) < 0.0005) order = goal;
+    if (!touched) syncRange();
+    const e = 1 - Math.exp(-dt * 8);
+    ptr.x += (ptr.tx - ptr.x) * e;
+    ptr.y += (ptr.ty - ptr.y) * e;
+    ptr.s += (ptr.ts - ptr.s) * e;
+    render(clock);
+    raf = requestAnimationFrame(loop);
+  };
+  let visible = false;
+  const sync = () => {
+    const run = visible && !document.hidden;
+    if (run && !raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    } else if (!run && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    sync();
+  }).observe(hero);
+  document.addEventListener('visibilitychange', sync);
 
-  // Ciclo de fases — pausa quando o hero sai da tela para economizar bateria
-  let step = 0;
-  let timer = 0;
-  let running = false;
-  const tick = () => {
-    const [phase, duration] = SEQUENCE[step % SEQUENCE.length];
-    applyPhase(phase);
-    step++;
-    timer = setTimeout(tick, duration);
-  };
-  const start = () => {
-    if (running) return;
-    running = true;
-    timer = setTimeout(tick, step === 0 ? 900 : 0);
-  };
-  const stop = () => {
-    running = false;
-    clearTimeout(timer);
-  };
-  new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(hero);
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-
-  // Leve inclinação 3D acompanhando o mouse (apenas em dispositivos com ponteiro preciso)
-  const tilt = hero.querySelector('[data-hero-tilt]');
-  if (tilt && window.matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 5}deg)`;
-    });
-    hero.addEventListener('pointerleave', () => (tilt.style.transform = ''));
-  }
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    ptr.tx = e.clientX - r.left;
+    ptr.ty = e.clientY - r.top;
+    if (ptr.ts === 0) {
+      ptr.x = ptr.tx;
+      ptr.y = ptr.ty;
+    }
+    ptr.ts = 1;
+    ptr.nx = ptr.tx / r.width - 0.5;
+    ptr.ny = ptr.ty / r.height - 0.5;
+  });
+  hero.addEventListener('pointerleave', () => (ptr.ts = 0));
 }

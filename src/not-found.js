@@ -1,3 +1,4 @@
+import '@fontsource-variable/anybody/wdth.css';
 import '@fontsource-variable/geist';
 import '@fontsource/geist-mono/400.css';
 

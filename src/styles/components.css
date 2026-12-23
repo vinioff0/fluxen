@@ -9,61 +9,88 @@
   gap: 10px;
   white-space: nowrap;
   border-radius: var(--radius-pill);
-  font-weight: 500;
+  font-weight: 550;
   transition:
     background 0.25s,
+    color 0.25s,
     border-color 0.25s,
-    transform 0.25s,
-    box-shadow 0.25s;
+    transform 0.35s var(--ease-out);
+}
+.btn[hidden] {
+  display: none;
+}
+.btn > span[aria-hidden] {
+  transition: transform 0.35s var(--ease-out);
+}
+.btn:hover > span[aria-hidden] {
+  transform: translate(3px, 0);
+}
+.btn:active {
+  transform: scale(0.97);
 }
 .btn--sm {
-  gap: 8px;
-  padding: 10px 18px;
+  padding: 11px 18px;
   font-size: 14px;
 }
 .btn--lg {
-  padding: 16px 24px;
+  padding: 17px 26px;
   font-size: 16px;
 }
 .btn--xl {
-  gap: 12px;
-  padding: 20px 34px;
+  padding: 21px 34px;
   font-size: 18px;
 }
-
 .btn--primary {
   background: var(--accent);
   color: #fff;
 }
 .btn--primary:hover {
-  background: var(--accent-hi);
-  color: #fff;
-  transform: translateY(-1px);
+  background: #fff;
+  color: #1746e6;
 }
-
-.btn--glow {
-  box-shadow: 0 10px 40px -10px rgba(29, 99, 238, 0.8);
+.btn--light {
+  background: #fff;
+  color: #1746e6;
 }
-.btn--glow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 50px -10px rgba(47, 123, 255, 0.9);
+.btn--light:hover {
+  background: #d8e2fb;
+  color: #1746e6;
 }
-.btn--xl.btn--glow {
-  box-shadow: 0 16px 60px -12px rgba(29, 99, 238, 0.9);
-}
-.btn--xl.btn--glow:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 22px 70px -12px rgba(47, 123, 255, 1);
-}
-
 .btn--ghost {
   color: var(--text);
+  background: rgba(9, 14, 40, 0.75);
   border: 1px solid var(--line-3);
 }
 .btn--ghost:hover {
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: #fff;
+}
+
+/* ---- Inclinação e luz seguindo o mouse (src/js/pointer-tilt.js) ---- */
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] {
+    --rx: 0deg;
+    --ry: 0deg;
+    position: relative;
+    transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition:
+      transform 0.5s var(--ease-out),
+      background 0.35s;
+  }
+  [data-tilt]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(150, 185, 255, 0.16), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
 }
 
 /* ---- Link com seta ---- */
@@ -184,7 +211,7 @@
   padding: 8px 10px;
   border: 0;
   border-radius: 8px;
-  background: #12151c;
+  background: #121a3c;
   font-size: 12px;
 }
 .row-item--sm .row-item__key {
